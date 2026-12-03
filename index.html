@@ -4832,6 +4832,8 @@ render();
    recalcAll();persist();rebuildFilters();status.textContent='Row deleted and saved in this browser';
  }
  function downloadUpdatedSite(){
+   // Extra guard: refuse the download unless the owner-unlock flow succeeded.
+   if(!unlocked){alert('Please unlock Owner Tools before downloading the updated website.');return;}
    // Save the current tracker state locally before creating a publishable HTML snapshot.
    finishEdit();
    recalcAll();
