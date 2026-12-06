@@ -9530,7 +9530,19 @@ render();
    headers.forEach((th,index)=>{
      let sel=th.querySelector('.ot-column-filter');
      const old=sel?sel.value:'';
-     if(!sel){sel=document.createElement('select');sel.className='ot-column-filter';sel.setAttribute('aria-label','Filter '+th.childNodes[0].textContent.trim());th.appendChild(sel);sel.addEventListener('change',applyFilters);selects[index]=sel;}
+     if(!sel){
+       sel=document.createElement('select');
+       sel.className='ot-column-filter';
+       sel.setAttribute('aria-label','Filter '+th.childNodes[0].textContent.trim());
+       th.appendChild(sel);
+     }
+     // Some workbook headers already contain filter dropdowns in the HTML.
+     // Always register those existing dropdowns too, and ensure they respond to changes.
+     selects[index]=sel;
+     if(sel.dataset.otFilterBound!=='1'){
+       sel.addEventListener('change',applyFilters);
+       sel.dataset.otFilterBound='1';
+     }
      const vals=Array.from(new Set(rows().map(r=>(r.cells[index]?.innerText||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
      sel.innerHTML='<option value="">All</option>';
      vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v.length>25?v.slice(0,22)+'…':v;o.title=v;sel.appendChild(o);});
@@ -9708,6 +9720,21 @@ render();
    if(action==='download-site')downloadUpdatedSite();
  });
  tbody.addEventListener('click',e=>{const row=e.target.closest('tr');if(row&&rows().includes(row)&&!editing)selectRow(row);});
+ // Clicking a value in the Reference column filters the bookings to that reference.
+ tbody.addEventListener('click',e=>{
+   if(editing)return;
+   const cell=e.target.closest('td');
+   const row=cell?.parentElement;
+   const referenceColumn=Math.max(0,headers.findIndex(th=>/^reference$/i.test((th.childNodes[0]?.textContent||'').trim())));
+   if(!cell||!row||!rows().includes(row)||cell.cellIndex!==referenceColumn)return;
+   const reference=(cell.innerText||'').trim();
+   if(!reference)return;
+   const referenceFilter=selects[referenceColumn];
+   if(referenceFilter){
+     referenceFilter.value=reference;
+     applyFilters();
+   }
+ });
  tbody.addEventListener('input',e=>{const row=e.target.closest('tr');if(row&&rows().includes(row)&&editing){recalcRow(row,rows().indexOf(row));updateTotals();}});
  filterToolbar.querySelector('.ot-clear-filters').addEventListener('click',()=>{selects.forEach(s=>{if(s)s.value='';});applyFilters();});
  downloadBtn.addEventListener('click',downloadWorkbook);
@@ -9755,5 +9782,10 @@ render();
 .ot-sheet-panel[data-sheet="0"] .ot-sheet-table td:nth-child(2){width:155px;min-width:155px;max-width:155px;padding-left:7px;padding-right:7px}
 .ot-sheet-panel[data-sheet="0"] .ot-sheet-table th:nth-child(1) .ot-column-filter{min-width:0;width:100%;padding-left:3px;padding-right:3px}
 .ot-sheet-panel[data-sheet="0"] .ot-sheet-table th:nth-child(2) .ot-column-filter{min-width:0;width:100%;max-width:140px;padding-left:5px;padding-right:15px}
+</style>
+<style id="ot-reference-click-filter-style">
+/* Reference values can be clicked to filter the bookings table. */
+#otBookingsTable tbody td:last-child{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+#otBookingsTable tbody td:last-child:hover{font-weight:700}
 </style>
 </body></html>
