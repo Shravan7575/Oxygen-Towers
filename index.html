@@ -9618,8 +9618,10 @@ render();
    // device cannot overwrite the newly published table when the page is reopened.
    const freshKey='oxygen-towers-bookings-published-'+Date.now();
    clone.querySelectorAll('script').forEach(script=>{
-     if(script.textContent.includes("const STORAGE_KEY='oxygen-towers-bookings-final-20261203';")){
-       script.textContent=script.textContent.replace("const STORAGE_KEY='oxygen-towers-bookings-final-20261203';",`const STORAGE_KEY='${freshKey}';`);
+     // Match the actual current key (it may have changed in earlier published versions).
+     // A fresh key prevents stale localStorage from replacing the newly published table.
+     if(script.id==='ot-enhanced-payment-script' && /const STORAGE_KEY='[^']*';/.test(script.textContent)){
+       script.textContent=script.textContent.replace(/const STORAGE_KEY='[^']*';/,`const STORAGE_KEY='${freshKey}';`);
      }
    });
    const html='<!DOCTYPE html>\n'+clone.outerHTML;
