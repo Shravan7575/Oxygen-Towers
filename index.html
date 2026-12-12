@@ -2570,6 +2570,76 @@ body{background:linear-gradient(180deg,#f4f8fc 0%,#eef4f9 100%);color:var(--ot-i
 }
 </style>
 <style id="ot-owner-guide-styles">.ot-owner-guide{margin:8px 18px 14px;padding:13px 15px;border:1px solid #dbe7f1;border-radius:12px;background:#f7fbff;color:#29445d;font-size:13px;line-height:1.55}.ot-owner-guide>strong{display:block;margin-bottom:5px;color:#123b5d;font-size:14px}.ot-owner-guide ol{padding-left:21px;margin:4px 0 8px}.ot-owner-guide li{margin:3px 0}.ot-owner-guide p{margin:0;padding-top:8px;border-top:1px solid #dbe7f1;color:#78531a}.ot-owner-guide b{font-weight:800}@media(max-width:650px){.ot-owner-guide{margin:8px 10px 12px;padding:12px;font-size:12px}.ot-owner-bar{align-items:flex-start}.ot-owner-bar span{width:100%}.ot-owner-bar button{width:100%}}</style>
+<style id="oxygen-complete-redesign">
+
+/* OXYGEN TOWERS — COMPLETE VISUAL REFRESH (presentation only; existing data and scripts retained) */
+:root{
+  --ot-ink:#13243a;--ot-muted:#68788b;--ot-line:#e4eaf0;--ot-paper:#f4f7fa;
+  --ot-card:#ffffff;--ot-teal:#087f78;--ot-teal-dark:#075c59;--ot-mint:#dff5ef;
+  --ot-gold:#c69a52;--ot-shadow:0 14px 38px rgba(20,42,65,.08);--ot-radius:20px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--ot-paper)!important;color:var(--ot-ink)!important;font-family:'DM Sans',system-ui,sans-serif!important}
+.hero{position:relative!important;isolation:isolate;overflow:visible!important;background:linear-gradient(118deg,#092e39 0%,#0b5658 52%,#0b8177 100%)!important;color:#fff!important;padding:0 0 58px!important}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:radial-gradient(circle at 78% 22%,#b7f5dc 0,transparent 27%),radial-gradient(circle at 10% 90%,#6bc9b5 0,transparent 30%)}
+.hero-inner{max-width:1440px!important;margin:auto!important;padding:0 34px!important}
+.nav.dashboard-header{position:sticky!important;top:12px!important;z-index:1000!important;margin:12px auto 46px!important;padding:12px 18px!important;min-height:70px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:18px!important;background:rgba(7,35,46,.82)!important;backdrop-filter:blur(18px)!important;box-shadow:0 12px 32px rgba(0,0,0,.18)!important;display:flex!important;align-items:center!important;gap:16px!important}
+.dashboard-brand{flex:0 0 auto!important}.dashboard-brand-logo{max-height:48px!important;width:auto!important;object-fit:contain!important}
+.dashboard-nav-link,.nav a:not(.dashboard-brand){border-radius:11px!important;padding:10px 13px!important;color:rgba(255,255,255,.84)!important;font-weight:700!important;font-size:13px!important;transition:.2s ease!important}
+.dashboard-nav-link:hover,.nav a:not(.dashboard-brand):hover{background:rgba(255,255,255,.13)!important;color:#fff!important;transform:translateY(-1px)}
+.hero h1,.hero-title{font-family:Manrope,sans-serif!important;letter-spacing:-.045em!important;font-weight:900!important;line-height:1.02!important;color:#fff!important;text-shadow:none!important}
+.hero p,.hero-subtitle{color:rgba(255,255,255,.82)!important;line-height:1.7!important}
+.hero .eyebrow,.hero .section-kicker{color:#b9f0df!important;letter-spacing:.18em!important;font-weight:800!important}
+.main{max-width:1440px!important;margin:-30px auto 70px!important;padding:0 34px!important;position:relative!important;z-index:2!important}
+.quick-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;margin-bottom:22px!important}
+.stat{min-height:138px!important;padding:22px!important;border:1px solid var(--ot-line)!important;border-radius:18px!important;background:var(--ot-card)!important;box-shadow:var(--ot-shadow)!important;transition:transform .2s,box-shadow .2s!important}
+.stat:hover{transform:translateY(-3px)!important;box-shadow:0 18px 42px rgba(20,42,65,.12)!important}
+.stat-label{font-size:11px!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:var(--ot-muted)!important;font-weight:800!important}
+.stat-number{font-family:Manrope,sans-serif!important;font-size:clamp(30px,3vw,42px)!important;line-height:1.15!important;letter-spacing:-.05em!important;color:var(--ot-ink)!important;font-weight:900!important;margin:10px 0 5px!important}
+.stat-note{font-size:12px!important;color:var(--ot-muted)!important}
+.availability-booking-card{background:linear-gradient(135deg,#0b6866,#0b9182)!important;color:#fff!important;border:0!important}
+.availability-booking-card .stat-label,.availability-booking-card .stat-note,.availability-booking-card .availability-caption{color:rgba(255,255,255,.78)!important}
+.availability-booking-card strong{color:#fff!important}
+.sft-summary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin:20px 0 26px!important}
+.sft-block-card,.collection-details-panel,.land-owner-panel,.find-section,.amenities-section,.partners-section,.flat-payment-section,.explorer,.floor{border:1px solid var(--ot-line)!important;border-radius:var(--ot-radius)!important;background:var(--ot-card)!important;box-shadow:var(--ot-shadow)!important}
+.sft-block-card{padding:22px!important}.sft-block-title{color:var(--ot-teal)!important;font-weight:900!important;letter-spacing:.12em!important}
+section[id],section.find-section,section.amenities-section,section.partners-section,section.flat-payment-section,section.explorer{margin-top:26px!important;margin-bottom:26px!important;padding:clamp(20px,3vw,34px)!important;scroll-margin-top:100px}
+#blockSftSummary{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.section-kicker,.section-eyebrow{color:var(--ot-teal)!important;font-weight:900!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-size:11px!important}
+.explorer-title,.section-title,.find-title,.amenities-title,.partners-title,.flat-payment-title{font-family:Manrope,sans-serif!important;color:var(--ot-ink)!important;font-weight:900!important;letter-spacing:-.04em!important}
+.explorer-title{font-size:clamp(27px,3vw,38px)!important}.explorer-sub,.section-subtitle,.partners-subtitle,.flat-payment-subtitle{color:var(--ot-muted)!important;line-height:1.65!important}
+.inventory-legend{background:#f5f8fa!important;border:1px solid var(--ot-line)!important;border-radius:14px!important;padding:13px 16px!important}
+.floor{overflow:hidden!important;margin:14px 0!important;box-shadow:0 6px 20px rgba(20,42,65,.045)!important}
+.floor-head{padding:17px 20px!important;background:#fff!important;cursor:pointer!important}
+.floor-number{background:var(--ot-mint)!important;color:var(--ot-teal-dark)!important;border-radius:12px!important;font-weight:900!important}
+.floor-name{font-weight:850!important;color:var(--ot-ink)!important}.floor-body{padding:18px!important;background:#f9fbfc!important}
+.flat{border:1px solid var(--ot-line)!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(20,42,65,.045)!important;background:#fff!important;transition:transform .18s,box-shadow .18s!important}
+.flat:hover{transform:translateY(-3px)!important;box-shadow:0 12px 25px rgba(20,42,65,.1)!important}
+.flat-number{font-family:Manrope,sans-serif!important;font-weight:900!important;color:var(--ot-ink)!important}
+button,.ot-download-btn,.partners-close{border-radius:11px!important;font-weight:800!important;transition:transform .18s,filter .18s!important}
+button:hover,.ot-download-btn:hover,.partners-close:hover{filter:brightness(1.04);transform:translateY(-1px)}
+input,select,textarea{border:1px solid #d8e1e9!important;border-radius:10px!important;background:#fff!important;color:var(--ot-ink)!important;min-height:42px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(8,127,120,.22)!important;outline-offset:2px!important}
+table{border-collapse:separate!important;border-spacing:0!important}
+th{background:#eff5f5!important;color:#36535c!important;font-size:11px!important;letter-spacing:.045em!important;text-transform:uppercase!important}
+th,td{border-color:#e6edf0!important;padding:10px 12px!important}
+tbody tr:nth-child(even){background:#f8fbfb!important}tbody tr:hover{background:#eaf7f3!important}
+.ot-excel-viewer{border:1px solid var(--ot-line)!important;border-radius:17px!important;overflow:hidden!important;background:#fff!important}
+.ot-excel-toolbar{background:linear-gradient(110deg,#123b46,#087f78)!important;color:#fff!important;padding:18px 20px!important}
+.ot-sheet-tabs{background:#f4f8f8!important;border-bottom:1px solid var(--ot-line)!important;padding:8px 12px!important}
+.ot-sheet-tab.active{background:#fff!important;color:var(--ot-teal-dark)!important;box-shadow:0 3px 12px rgba(20,42,65,.08)!important}
+.ot-total-card{border:1px solid var(--ot-line)!important;border-radius:13px!important;background:#fbfdfd!important;padding:14px!important}
+.ot-total-card strong{font-family:Manrope,sans-serif!important;color:var(--ot-teal-dark)!important}
+.ot-owner-bar{border:1px solid #eadfc9!important;background:#fffaf1!important;border-radius:13px!important;padding:14px!important}
+.amenities-category{border:1px solid var(--ot-line)!important;border-radius:16px!important;padding:18px!important;margin:14px 0!important;background:#fbfdfd!important}
+.amenity-card{border:1px solid var(--ot-line)!important;border-radius:13px!important;background:#fff!important;padding:15px!important}
+.partners-section[hidden],.flat-payment-section[hidden],.collection-details-panel[hidden],.land-owner-panel[hidden]{display:none!important}
+.footer{background:#092e39!important;color:rgba(255,255,255,.76)!important;padding:28px!important;margin-top:55px!important}
+@media(max-width:900px){.hero-inner{padding:0 18px!important}.main{padding:0 18px!important}.quick-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nav.dashboard-header{flex-wrap:wrap!important;margin-bottom:34px!important}.sft-summary{grid-template-columns:1fr!important}}
+@media(max-width:560px){.hero{padding-bottom:46px!important}.hero-inner{padding:0 12px!important}.main{padding:0 12px!important;margin-top:-20px!important}.quick-stats{gap:9px!important}.stat{padding:14px!important;min-height:118px!important}.stat-number{font-size:29px!important}.nav.dashboard-header{top:5px!important;margin:5px auto 25px!important;padding:9px!important;border-radius:14px!important}.dashboard-nav-link,.nav a:not(.dashboard-brand){font-size:11px!important;padding:8px!important}section[id],section.find-section,section.amenities-section,section.partners-section,section.flat-payment-section,section.explorer{padding:17px!important}.ot-total-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.floor-body{padding:10px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+</style>
 </head><body>
 <header class="hero" id="overview"><div class="hero-inner"><nav aria-label="Main navigation" class="nav dashboard-header">
 <a aria-label="NorthCity Developers — Oxygen Towers home" class="dashboard-brand" href="#overview">
