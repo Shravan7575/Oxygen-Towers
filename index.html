@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><title>Oxygen Towers | NorthCity Developers</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;family=Manrope:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"><style>
+<html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes" name="viewport"><title>Oxygen Towers | NorthCity Developers</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&amp;family=Manrope:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"><style>
 :root{
 --navy:#071b33;
 --navy2:#0c2c50;
@@ -2864,8 +2864,14 @@ View your uploaded Excel workbook and its data sheets below.
     <div class="ot-schedule-select-wrap">
       <label for="otScheduleFlat">Select flat</label>
       <select id="otScheduleFlat"></select>
+      <label for="otScheduleCustomer">Customer name (for customer copy)</label>
+      <input id="otScheduleCustomer" type="text" placeholder="Enter customer name" autocomplete="off">
+      <button class="ot-schedule-download" id="otScheduleDownload" type="button">Download formatted Excel</button>
+      <button class="ot-schedule-image" id="otScheduleImage" type="button">Download shareable picture</button>
     </div>
   </div>
+  <button class="ot-schedule-toggle" id="otScheduleToggle" type="button" aria-expanded="false" aria-controls="otScheduleContent">＋ Show payment schedule</button>
+  <div id="otScheduleContent" hidden>
   <div class="ot-schedule-summary" id="otScheduleSummary" aria-live="polite">
     <div class="ot-schedule-summary-item">
       <span>Selected flat</span><strong id="otScheduleFlatName">701</strong>
@@ -2885,6 +2891,7 @@ View your uploaded Excel workbook and its data sheets below.
     </table>
   </div>
   <div class="ot-schedule-note"><span aria-hidden="true">ⓘ</span> Planned instalments only. No amount received, paid status, balance, or receipt information is displayed, imported, or changed here.</div>
+  </div>
 </section>
 <div class="flat-payment-controls"><div><label for="flatPaymentSelect">Select Flat</label></div><div><select id="flatPaymentSelect"><option value="">Select a flat...</option><option value="A|101" data-price="7100000" data-size="1500">Block A · 101 · 3 BHK · 1st Floor</option><option value="A|102" data-price="8800000" data-size="1800">Block A · 102 · 3 BHK · 1st Floor</option><option value="A|103" data-price="7188000" data-size="1520">Block A · 103 · 3 BHK · 1st Floor</option><option value="A|104" data-price="5724000" data-size="1220">Block A · 104 · 2 BHK · 1st Floor</option><option value="A|106" data-price="7100000" data-size="1500">Block A · 106 · 3 BHK · 1st Floor</option><option value="A|108" data-price="5968000" data-size="1220">Block A · 108 · 2 BHK · 1st Floor</option><option value="A|111" data-price="7100000" data-size="1500">Block A · 111 · 3 BHK · 1st Floor</option><option value="A|114" data-price="7188000" data-size="1520">Block A · 114 · 3 BHK · 1st Floor</option><option value="A|115" data-price="8620000" data-size="1800">Block A · 115 · 3 BHK · 1st Floor</option><option value="A|116" data-price="7100000" data-size="1500">Block A · 116 · 3 BHK · 1st Floor</option><option value="A|202" data-price="11502000" data-size="2455">Block A · 202 · 3 BHK · 2nd Floor</option><option value="A|204" data-price="6543000" data-size="1415">Block A · 204 · 2 BHK · 2nd Floor</option><option value="A|205" data-price="6826000" data-size="1415">Block A · 205 · 2 BHK · 2nd Floor</option><option value="A|207" data-price="6627000" data-size="1435">Block A · 207 · 2 BHK  [Gajareddy Narsareddy - 9010334333] · 2nd Floor</option><option value="A|208" data-price="6826000" data-size="1415">Block A · 208 · 2 BHK · 2nd Floor</option><option value="A|212" data-price="6826000" data-size="1415">Block A · 212 · 2 BHK · 2nd Floor</option><option value="A|213" data-price="6826000" data-size="1415">Block A · 213 · 2 BHK · 2nd Floor</option><option value="A|215" data-price="11502000" data-size="2455">Block A · 215 · 3 BHK  [Maggidi Venkatesh - 8759595989] · 2nd Floor</option><option value="A|302" data-price="11011000" data-size="2455">Block A · 302 · 3 BHK · 3rd Floor</option><option value="A|304" data-price="6826000" data-size="1415">Block A · 304 · 2 BHK · 3rd Floor</option><option value="A|305" data-price="6826000" data-size="1415">Block A · 305 · 2 BHK · 3rd Floor</option><option value="A|307" data-price="6053000" data-size="1435">Block A · 307 · 2 BHK [Rakesh - 9052606969] · 3rd Floor</option><option value="A|308" data-price="6826000" data-size="1415">Block A · 308 · 2 BHK · 3rd Floor</option><option value="A|309" data-price="6826000" data-size="1415">Block A · 309 · 2 BHK · 3rd Floor</option><option value="A|310" data-price="6914000" data-size="1435">Block A · 310 · 2 BHK · 3rd Floor</option><option value="A|313" data-price="6826000" data-size="1415">Block A · 313 · 2 BHK · 3rd Floor</option><option value="A|404" data-price="6826000" data-size="1415">Block A · 404 · 2 BHK · 4th Floor</option><option value="A|405" data-price="6826000" data-size="1415">Block A · 405 · 2 BHK · 4th Floor</option><option value="A|407" data-price="6053000" data-size="1435">Block A · 407 · 2 BHK  [Ashok - 9963759991] · 4th Floor</option><option value="A|408" data-price="5977000" data-size="1415">Block A · 408 · 2 BHK [Kiran - 9052606969] · 4th Floor</option><option value="A|409" data-price="6826000" data-size="1415">Block A · 409 · 2 BHK · 4th Floor</option><option value="A|410" data-price="6914000" data-size="1435">Block A · 410 · 2 BHK · 4th Floor</option><option value="A|411" data-price="7502000" data-size="1790">Block A · 411 · 3 BHK  [Maruthi Reddy - 9949090809] · 4th Floor</option><option value="A|412" data-price="6826000" data-size="1415">Block A · 412 · 2 BHK · 4th Floor</option><option value="A|413" data-price="6826000" data-size="1415">Block A · 413 · 2 BHK · 4th Floor</option><option value="A|414" data-price="9830000" data-size="2075">Block A · 414 · 3 BHK · 4th Floor</option><option value="A|415" data-price="11502000" data-size="2455">Block A · 415 · 3 BHK  [K Sridhar Reddy - 9642424209] · 4th Floor</option><option value="A|501" data-price="7502000" data-size="1790">Block A · 501 · 3 BHK [Rakesh - 9052606969] · 5th Floor</option><option value="A|502" data-price="11379250" data-size="2455">Block A · 502 · 3 BHK · 5th Floor</option><option value="A|503" data-price="8585000" data-size="2075">Block A · 503 · 3 BHK [Kiran - 9052606969] · 5th Floor</option><option value="A|507" data-price="6053000" data-size="1435">Block A · 507 · 2 BHK  [Ashok - 9963759991] · 5th Floor</option><option value="A|508" data-price="6826000" data-size="1415">Block A · 508 · 2 BHK · 5th Floor</option><option value="A|509" data-price="6826000" data-size="1415">Block A · 509 · 2 BHK · 5th Floor</option><option value="A|510" data-price="6914000" data-size="1435">Block A · 510 · 2 BHK · 5th Floor</option><option value="A|511" data-price="7502000" data-size="1790">Block A · 511 · 3 BHK  [Ashok - 9963759991] · 5th Floor</option><option value="A|515" data-price="10029000" data-size="2455">Block A · 515 · 3 BHK  [Maruthi Reddy - 9949090809] · 5th Floor</option><option value="A|516" data-price="8218000" data-size="1790">Block A · 516 · 3 BHK  [Maruthi Reddy - 9949090809] · 5th Floor</option><option value="A|601" data-price="8218000" data-size="1790">Block A · 601 · 3 BHK  [Maruthi Reddy - 9949090809] · 6th Floor</option><option value="A|602" data-price="11379250" data-size="2455">Block A · 602 · 3 BHK · 6th Floor</option><option value="A|604" data-price="6967500" data-size="1415">Block A · 604 · 2 BHK · 6th Floor</option><option value="A|605" data-price="7002875" data-size="1415">Block A · 605 · 2 BHK · 6th Floor</option><option value="A|607" data-price="6053000" data-size="1435">Block A · 607 · 2 BHK  [Goutham Reddy - 7989916248] · 6th Floor</option><option value="A|608" data-price="7002875" data-size="1415">Block A · 608 · 2 BHK · 6th Floor</option><option value="A|610" data-price="6949875" data-size="1435">Block A · 610 · 2 BHK · 6th Floor</option><option value="A|612" data-price="6967500" data-size="1415">Block A · 612 · 2 BHK  [Sujatha - 9000989834] · 6th Floor</option><option value="A|613" data-price="6995800" data-size="1415">Block A · 613 · 2 BHK · 6th Floor</option><option value="A|615" data-price="10029000" data-size="2455">Block A · 615 · 3 BHK  [Goutham Reddy - 7989916248] · 6th Floor</option><option value="A|701" data-price="7502000" data-size="1790">Block A · 701 · 3 BHK [Shravan - 9966997575] · 7th Floor</option><option value="A|702" data-price="10520000" data-size="2455">Block A · 702 · 3 BHK [Maruthi Reddy - 9949090809] · 7th Floor</option><option value="A|704" data-price="7038250" data-size="1415">Block A · 704 · 2 BHK · 7th Floor</option><option value="A|705" data-price="7038250" data-size="1415">Block A · 705 · 2 BHK · 7th Floor</option><option value="A|707" data-price="6053000" data-size="1435">Block A · 707 · 2 BHK  [Kalyan - 9949090809] · 7th Floor</option><option value="A|710" data-price="6985750" data-size="1435">Block A · 710 · 2 BHK · 7th Floor</option><option value="A|711" data-price="7502000" data-size="1790">Block A · 711 · 3 BHK  [Ashok - 9963759991] · 7th Floor</option><option value="A|714" data-price="9830000" data-size="2075">Block A · 714 · 3 BHK  [Gopidi Sayaeddy - 9848833399] · 7th Floor</option><option value="A|715" data-price="10029000" data-size="2455">Block A · 715 · 3 BHK [Kiran - 9052606969] · 7th Floor</option><option value="A|801" data-price="8218000" data-size="1790">Block A · 801 · 3 BHK  [G V Anitha - 8466905099] · 8th Floor</option><option value="A|802" data-price="11520200" data-size="2455">Block A · 802 · 3 BHK  [Chandrashekar - 9666639661] · 8th Floor</option><option value="A|803" data-price="9415000" data-size="2075">Block A · 803 · 3 BHK · 8th Floor</option><option value="A|804" data-price="7073625" data-size="1415">Block A · 804 · 2 BHK · 8th Floor</option><option value="A|805" data-price="7073625" data-size="1415">Block A · 805 · 2 BHK · 8th Floor</option><option value="A|806" data-price="8576000" data-size="1790">Block A · 806 · 3 BHK  [SR - 9642424209] · 8th Floor</option><option value="A|807" data-price="6627000" data-size="1435">Block A · 807 · 2 BHK  [K Harini - 9642424209] · 8th Floor</option><option value="A|808" data-price="6967500" data-size="1415">Block A · 808 · 2 BHK · 8th Floor</option><option value="A|809" data-price="7073625" data-size="1415">Block A · 809 · 2 BHK · 8th Floor</option><option value="A|810" data-price="7014000" data-size="1435">Block A · 810 · 2 BHK  [Ravi Padkal - 9848699095] · 8th Floor</option><option value="A|811" data-price="8218000" data-size="1790">Block A · 811 · 3 BHK  [Baddam Ramesh Reddy - 8919916826] · 8th Floor</option><option value="A|812" data-price="7073625" data-size="1415">Block A · 812 · 2 BHK · 8th Floor</option><option value="A|813" data-price="7073626" data-size="1415">Block A · 813 · 2 BHK · 8th Floor</option><option value="A|814" data-price="9415000" data-size="2075">Block A · 814 · 3 BHK · 8th Floor</option><option value="A|815" data-price="11011000" data-size="2455">Block A · 815 · 3 BHK  [Vihitha - 9642424209] · 8th Floor</option><option value="A|816" data-price="8576000" data-size="1790">Block A · 816 · 3 BHK  [SR- 9642424209] · 8th Floor</option><option value="A|901" data-price="8576000" data-size="1790">Block A · 901 · 3 BHK  [Gopidi Mohan Reddy - 9948473399] · 9th Floor</option><option value="A|902" data-price="11520200" data-size="2455">Block A · 902 · 3 BHK  [Chandrashekar - 9666639661] · 9th Floor</option><option value="A|903" data-price="10296875" data-size="2075">Block A · 903 · 3 BHK · 9th Floor</option><option value="A|904" data-price="7144375" data-size="1415">Block A · 904 · 2 BHK · 9th Floor</option><option value="A|905" data-price="7144375" data-size="1415">Block A · 905 · 2 BHK · 9th Floor</option><option value="A|906" data-price="8576000" data-size="1790">Block A · 906 · 3 BHK  [SR - 9642424209] · 9th Floor</option><option value="A|907" data-price="6627000" data-size="1435">Block A · 907 · 2 BHK  [Baddam Ramesh Reddy - 8919916826] · 9th Floor</option><option value="A|908" data-price="7144375" data-size="1415">Block A · 908 · 2 BHK · 9th Floor</option><option value="A|909" data-price="7144375" data-size="1415">Block A · 909 · 2 BHK · 9th Floor</option><option value="A|910" data-price="7093375" data-size="1435">Block A · 910 · 2 BHK  [vijay  AnnaReddy - 9642424209] · 9th Floor</option><option value="A|911" data-price="8576000" data-size="1790">Block A · 911 · 3 BHK  [Vamshi - 7093780874 ] · 9th Floor</option><option value="A|912" data-price="7144375" data-size="1415">Block A · 912 · 2 BHK · 9th Floor</option><option value="A|913" data-price="7144375" data-size="1415">Block A · 913 · 2 BHK · 9th Floor</option><option value="A|914" data-price="9415000" data-size="2075">Block A · 914 · 3 BHK · 9th Floor</option><option value="A|915" data-price="11011000" data-size="2455">Block A · 915 · 3 BHK  [Swetha - 9248771111] · 9th Floor</option><option value="A|916" data-price="8576000" data-size="1790">Block A · 916 · 3 BHK  [SR - 9642424209] · 9th Floor</option><option value="A|G1" data-price="6800000" data-size="1500">Block A · G1 · 3 BHK · Ground Floor</option><option value="A|G2" data-price="8620000" data-size="1800">Block A · G2 · 3 BHK · Ground Floor</option><option value="A|G3" data-price="7188000" data-size="1520">Block A · G3 · 3 BHK · Ground Floor</option><option value="A|G6" data-price="7100000" data-size="1500">Block A · G6 · 3 BHK · Ground Floor</option><option value="A|G11" data-price="7100000" data-size="1500">Block A · G11 · 3 BHK · Ground Floor</option><option value="A|G14" data-price="7188000" data-size="1520">Block A · G14 · 3 BHK · Ground Floor</option><option value="B|118" data-price="8400000" data-size="1750">Block B · 118 · 3 BHK · 1st Floor</option><option value="B|125" data-price="8400000" data-size="1750">Block B · 125 · 3 BHK · 1st Floor</option><option value="B|217" data-price="6760000" data-size="1400">Block B · 217 · 2 BHK · 2nd Floor</option><option value="B|218" data-price="10842000" data-size="2305">Block B · 218 · 3 BHK · 2nd Floor</option><option value="B|220" data-price="9060000" data-size="1900">Block B · 220 · 3 BHK · 2nd Floor</option><option value="B|222" data-price="6760000" data-size="1400">Block B · 222 · 2 BHK · 2nd Floor</option><option value="B|223" data-price="9060000" data-size="1900">Block B · 223 · 3 BHK · 2nd Floor</option><option value="B|226" data-price="6760000" data-size="1400">Block B · 226 · 2 BHK · 2nd Floor</option><option value="B|318" data-price="10842000" data-size="2305">Block B · 318 · 3 BHK · 3rd Floor</option><option value="B|319" data-price="10754000" data-size="2285">Block B · 319 · 3 BHK · 3rd Floor</option><option value="B|321" data-price="6760000" data-size="1400">Block B · 321 · 2 BHK · 3rd Floor</option><option value="B|323" data-price="9060000" data-size="1900">Block B · 323 · 3 BHK · 3rd Floor</option><option value="B|325" data-price="10842000" data-size="2305">Block B · 325 · 3 BHK · 3rd Floor</option><option value="B|417" data-price="6760000" data-size="1400">Block B · 417 · 2 BHK · 4th Floor</option><option value="B|425" data-price="10842000" data-size="2305">Block B · 425 · 3 BHK · 4th Floor</option><option value="B|426" data-price="6760000" data-size="1400">Block B · 426 · 2 BHK · 4th Floor</option><option value="B|517" data-price="6760000" data-size="1400">Block B · 517 · 2 BHK · 5th Floor</option><option value="B|520" data-price="9060000" data-size="1900">Block B · 520 · 3 BHK · 5th Floor</option><option value="B|521" data-price="6760000" data-size="1400">Block B · 521 · 2 BHK · 5th Floor</option><option value="B|522" data-price="6760000" data-size="1400">Block B · 522 · 2 BHK · 5th Floor</option><option value="B|619" data-price="11096750" data-size="2285">Block B · 619 · 3 BHK · 6th Floor</option><option value="B|620" data-price="9345000" data-size="1900">Block B · 620 · 3 BHK · 6th Floor</option><option value="B|622" data-price="6970000" data-size="1400">Block B · 622 · 2 BHK · 6th Floor</option><option value="B|623" data-price="9345000" data-size="1900">Block B · 623 · 3 BHK · 6th Floor</option><option value="B|624" data-price="11096750" data-size="2285">Block B · 624 · 3 BHK · 6th Floor</option><option value="B|626" data-price="6830000" data-size="1400">Block B · 626 · 2 BHK · 6th Floor</option><option value="B|717" data-price="7005000" data-size="1400">Block B · 717 · 2 BHK · 7th Floor</option><option value="B|718" data-price="11014875" data-size="2305">Block B · 718 · 3 BHK · 7th Floor</option><option value="B|719" data-price="10754000" data-size="2278">Block B · 719 · 3 BHK [Vijay Kumar C - 9908860771] · 7th Floor</option><option value="B|720" data-price="9392500" data-size="1900">Block B · 720 · 3 BHK · 7th Floor</option><option value="B|723" data-price="9392500" data-size="1900">Block B · 723 · 3 BHK · 7th Floor</option><option value="B|724" data-price="11153875" data-size="2285">Block B · 724 · 3 BHK · 7th Floor</option><option value="B|726" data-price="6865000" data-size="1400">Block B · 726 · 2 BHK · 7th Floor</option><option value="B|817" data-price="7040000" data-size="1400">Block B · 817 · 2 BHK · 8th Floor</option><option value="B|818" data-price="11072500" data-size="2305">Block B · 818 · 3 BHK · 8th Floor</option><option value="B|819" data-price="11211000" data-size="2285">Block B · 819 · 3 BHK · 8th Floor</option><option value="B|820" data-price="9440000" data-size="1900">Block B · 820 · 3 BHK · 8th Floor</option><option value="B|821" data-price="6900000" data-size="1400">Block B · 821 · 2 BHK · 8th Floor</option><option value="B|822" data-price="7040000" data-size="1400">Block B · 822 · 2 BHK · 8th Floor</option><option value="B|823" data-price="9440000" data-size="1900">Block B · 823 · 3 BHK · 8th Floor</option><option value="B|824" data-price="11211000" data-size="2285">Block B · 824 · 3 BHK · 8th Floor</option><option value="B|825" data-price="11303000" data-size="2305">Block B · 825 · 3 BHK · 8th Floor</option><option value="B|826" data-price="6900000" data-size="1400">Block B · 826 · 2 BHK · 8th Floor</option><option value="B|917" data-price="7075000" data-size="1400">Block B · 917 · 2 BHK · 9th Floor</option><option value="B|918" data-price="11130125" data-size="2305">Block B · 918 · 3 BHK · 9th Floor</option><option value="B|919" data-price="10754000" data-size="2285">Block B · 919 · 3 BHK  [INDRASEN REDDY - 9642424209] · 9th Floor</option><option value="B|920" data-price="9487500" data-size="1900">Block B · 920 · 3 BHK · 9th Floor</option><option value="B|921" data-price="6935000" data-size="1400">Block B · 921 · 2 BHK · 9th Floor</option><option value="B|922" data-price="7075000" data-size="1400">Block B · 922 · 2 BHK · 9th Floor</option><option value="B|923" data-price="9487500" data-size="1900">Block B · 923 · 3 BHK · 9th Floor</option><option value="B|924" data-price="10754000" data-size="2285">Block B · 924 · 3 BHK [Pichu Manjula Reddy - 9642424209] · 9th Floor</option><option value="B|925" data-price="10754000" data-size="2285">Block B · 925 · 3 BHK [Pichu Manjula Reddy - 9642424209] · 9th Floor</option><option value="B|926" data-price="6935000" data-size="1400">Block B · 926 · 2 BHK · 9th Floor</option><option value="B|G17" data-price="8400000" data-size="1750">Block B · G17 · 3 BHK · Ground Floor</option><option value="B|G18" data-price="5902000" data-size="1205">Block B · G18 · 2 BHK · Ground Floor</option></select></div><div id="flatPaymentStatus">Select a flat to view its schedule and payment history.</div></div><div class="flat-payment-details" id="flatPaymentDetails"></div>
 <div class="flat-payment-box" style="margin-top:16px;padding:16px">
@@ -8514,10 +8521,10 @@ partner: "Venkateshwar Rao",
 mobile: "9399942220",
 percentage: 5,
 totalCapital: 5000000,
-bank: 1500000,
+bank: 2500000,
 cash: 0,
-totalReceived: 1500000,
-due: 3500000,
+totalReceived: 2500000,
+due: 2500000,
 bankPayments: [
 {
 date: "22.09.2026",
@@ -8531,6 +8538,11 @@ amount: 24
 },
 {
 date: "01.10.2026",
+name: "VR",
+amount: 1000000
+},
+{
+date: "15.12.2026",
 name: "VR",
 amount: 1000000
 }
@@ -10066,56 +10078,137 @@ render();
 #otIndependentSchedule .ot-schedule-table tfoot th:first-child{text-align:right}
 #otIndependentSchedule .ot-schedule-note{display:flex;gap:8px;align-items:flex-start;margin-top:13px;color:#697b8c;font-size:11px;line-height:1.5}
 #otIndependentSchedule .ot-schedule-note span{color:#b17b2c;font-weight:900}
+#otIndependentSchedule .ot-schedule-download,#otIndependentSchedule .ot-schedule-toggle{border:0;border-radius:10px;background:#173d68;color:#fff;padding:11px 14px;font:700 13px inherit;cursor:pointer;min-height:42px}
+#otIndependentSchedule .ot-schedule-download,#otIndependentSchedule .ot-schedule-image{width:100%;margin-top:7px;background:#176344}
+#otIndependentSchedule .ot-schedule-image{border:0;border-radius:10px;background:#245b88;color:#fff;padding:11px 14px;font-weight:700;min-height:42px;cursor:pointer}
+#otIndependentSchedule #otScheduleCustomer{width:100%;box-sizing:border-box;border:1px solid #9aabba;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:#18324a;margin:5px 0 8px}
+#otIndependentSchedule label[for="otScheduleCustomer"]{display:block;font-weight:700;margin-top:10px}
+#otIndependentSchedule .ot-schedule-toggle{margin:16px 0 2px;width:100%;text-align:left}
+#otIndependentSchedule [hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:hidden}
+body{overscroll-behavior-x:none}
 @media(max-width:600px){#otIndependentSchedule .ot-schedule-summary{grid-template-columns:1fr 1fr}#otIndependentSchedule .ot-schedule-summary-item:nth-child(2){grid-column:1/-1}#otIndependentSchedule .ot-schedule-heading{align-items:stretch}#otIndependentSchedule .ot-schedule-select-wrap{width:100%}}
 </style>
 <script id="ot-independent-schedule-script">
 (function(){
   var records = [{"flat":"715","total":10540450.0,"advance":500000.0},{"flat":"707","total":6365650.0,"advance":500000.0},{"flat":"515","total":10540450.0,"advance":500000.0},{"flat":"702","total":11056000.0,"advance":500000.0},{"flat":"501","total":7887100.0,"advance":500000.0},{"flat":"615","total":10540450.0,"advance":500000.0},{"flat":"607","total":6365650.0,"advance":500000.0},{"flat":"507","total":6365650.0,"advance":500000.0},{"flat":"711","total":7887100.0,"advance":500000.0},{"flat":"407","total":6365650.0,"advance":500000.0},{"flat":"307","total":6365650.0,"advance":500000.0},{"flat":"408","total":6285850.0,"advance":500000.0},{"flat":"411","total":7887100.0,"advance":500000.0},{"flat":"701","total":7887100.0,"advance":500000.0},{"flat":"511","total":7887100.0,"advance":500000.0},{"flat":"503","total":9024250.0,"advance":500000.0},{"flat":"601","total":8638900.0,"advance":500000.0},{"flat":"516","total":8638900.0,"advance":500000.0},{"flat":"G1","total":7360000.0,"advance":500000.0},{"flat":"104","total":6020200.0,"advance":500000.0},{"flat":"204","total":6985150.0,"advance":500000.0},{"flat":"207","total":6968350.0,"advance":500000.0},{"flat":"215","total":11571550.0,"advance":500000.0},{"flat":"302","total":11571550.0,"advance":500000.0},{"flat":"415","total":12602650.0,"advance":500000.0},{"flat":"502","total":12344875.0,"advance":500000.0},{"flat":"602","total":12344875.0,"advance":500000.0},{"flat":"612","total":6880150.0,"advance":500000.0},{"flat":"801","total":8638900.0,"advance":500000.0},{"flat":"802","total":12087100.0,"advance":500000.0},{"flat":"806","total":8826850.0,"advance":500000.0},{"flat":"807","total":6968350.0,"advance":500000.0},{"flat":"816","total":8826850.0,"advance":500000.0},{"flat":"902","total":12087100.0,"advance":500000.0},{"flat":"906","total":8826850.0,"advance":500000.0},{"flat":"907","total":6968350.0,"advance":500000.0},{"flat":"911","total":9014800.0,"advance":500000.0},{"flat":"915","total":11571550.0,"advance":500000.0},{"flat":"916","total":8826850.0,"advance":500000.0},{"flat":"719","total":11269360.0,"advance":500000.0},{"flat":"924","total":11301700.0,"advance":500000.0},{"flat":"925","total":11301700.0,"advance":500000.0},{"flat":"714","total":10331500.0,"advance":500000.0},{"flat":"901","total":9014800.0,"advance":500000.0},{"flat":"810","total":7269700.0,"advance":500000.0},{"flat":"919","total":11301700.0,"advance":500000.0},{"flat":"910","total":7269700.0,"advance":500000.0},{"flat":"811","total":8638900.0,"advance":500000.0},{"flat":"815","total":11571550.0,"advance":500000.0}];
-  var select = document.getElementById('otScheduleFlat');
-  var rows = document.getElementById('otScheduleRows');
-  if (!select || !rows) return;
-  var money = new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
-  records.forEach(function(item){
-    var option=document.createElement('option');
-    option.value=item.flat;
-    option.textContent='Flat '+item.flat;
-    select.appendChild(option);
-  });
-  select.value = records.some(function(x){return x.flat==='701';}) ? '701' : records[0].flat;
-
-  function render(){
-    var item=records.find(function(x){return x.flat===select.value;});
-    if(!item) return;
-    var total=Math.round(item.total);
-    var advance=Math.round(item.advance>0?item.advance:500000);
-    var tranche1=Math.round(total*0.125);
-    var tranche2=Math.round(total*0.125);
-    var slabPool=total-tranche1-tranche2;
-    var slabAmounts=[];
-    var slabBase=Math.floor(slabPool/9);
-    for(var i=0;i<8;i++) slabAmounts.push(slabBase);
-    slabAmounts.push(slabPool-slabBase*8);
-    var schedule=[
-      {name:'First Payment (Booking Advance)',timeline:'At booking',share:advance/total,amount:advance},
-      {name:'Next 3 Months (Balance of 1st 12.5%)',timeline:'Within 3 months',share:(tranche1-advance)/total,amount:tranche1-advance},
-      {name:'Following 3 Months (2nd 12.5%)',timeline:'Months 4 to 6',share:tranche2/total,amount:tranche2}
+  var select=document.getElementById('otScheduleFlat');
+  var rows=document.getElementById('otScheduleRows');
+  var nameInput=document.getElementById('otScheduleCustomer');
+  if(!select||!rows)return;
+  var money=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+  records.forEach(function(item){var option=document.createElement('option');option.value=item.flat;option.textContent='Flat '+item.flat;select.appendChild(option);});
+  select.value=records.some(function(x){return x.flat==='701';})?'701':records[0].flat;
+  var currentSchedule=[],currentItem=null;
+  function buildSchedule(item){
+    var total=Math.round(item.total),advance=Math.round(item.advance>0?item.advance:500000);
+    var first=Math.round(total*.125),second=Math.round(total*.125),pool=total-first-second,base=Math.floor(pool/9),slabs=[];
+    for(var i=0;i<8;i++)slabs.push(base);slabs.push(pool-base*8);
+    var list=[
+      {name:'Booking advance',timeline:'At booking',amount:advance},
+      {name:'Balance of first 12.5%',timeline:'Within 3 months',amount:first-advance},
+      {name:'Second 12.5% instalment',timeline:'Months 4 to 6',amount:second}
     ];
-    slabAmounts.forEach(function(amount,index){
-      schedule.push({name:'Construction Slab '+(index+1)+' (of 9)',timeline:'Slab '+(index+1)+' completion',share:amount/total,amount:amount});
-    });
-    document.getElementById('otScheduleFlatName').textContent='Flat '+item.flat;
-    document.getElementById('otScheduleTotal').textContent=money.format(total);
+    slabs.forEach(function(a,i){list.push({name:'Construction milestone '+(i+1)+' of 9',timeline:'On completion of milestone '+(i+1),amount:a});});
+    list.forEach(function(x){x.share=x.amount/total;});return list;
+  }
+  function render(){
+    currentItem=records.find(function(x){return x.flat===select.value;});if(!currentItem)return;
+    currentSchedule=buildSchedule(currentItem);
+    document.getElementById('otScheduleFlatName').textContent='Flat '+currentItem.flat;
+    document.getElementById('otScheduleTotal').textContent=money.format(currentItem.total);
     rows.innerHTML='';
-    schedule.forEach(function(stage,index){
+    currentSchedule.forEach(function(stage,i){
       var tr=document.createElement('tr');
-      [String(index+1),stage.name,stage.timeline,(stage.share*100).toFixed(2)+'%',money.format(stage.amount)].forEach(function(value){
-        var td=document.createElement('td');td.textContent=value;tr.appendChild(td);
-      });
+      [String(i+1),stage.name,stage.timeline,(stage.share*100).toFixed(2)+'%',money.format(stage.amount)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
       rows.appendChild(tr);
     });
-    document.getElementById('otScheduleGrandTotal').textContent=money.format(schedule.reduce(function(sum,stage){return sum+stage.amount;},0));
+    document.getElementById('otScheduleGrandTotal').textContent=money.format(currentSchedule.reduce(function(a,x){return a+x.amount;},0));
   }
+  function summary(){
+    var total=Math.round(currentItem.total),advance=currentSchedule[0].amount;
+    return [
+      'Total flat consideration: '+money.format(total),
+      'Booking advance in this schedule: '+money.format(advance),
+      'Remaining planned instalments: '+money.format(total-advance),
+      'Total scheduled across all milestones: '+money.format(currentSchedule.reduce(function(a,x){return a+x.amount;},0)),
+      'Number of payment milestones: '+currentSchedule.length
+    ];
+  }
+  function customerName(){return (nameInput&&nameInput.value.trim())||'Customer name not provided';}
+  function downloadExcel(){
+    if(!currentItem||!currentSchedule.length)return;
+    var rowsData=[
+      ['OXYGEN TOWERS'],
+      ['CUSTOMER PAYMENT SCHEDULE'],
+      ['Customer Name',customerName()],
+      ['Flat Number','Flat '+currentItem.flat],
+      ['Total Consideration (₹)',Math.round(currentItem.total)],
+      [],
+      ['EXECUTIVE SUMMARY'],
+    ];
+    summary().forEach(function(s){rowsData.push([s]);});
+    rowsData.push([],['S.NO.','PAYMENT MILESTONE','PAYMENT TIMELINE','SHARE (%)','SCHEDULED AMOUNT (₹)']);
+    currentSchedule.forEach(function(x,i){rowsData.push([i+1,x.name,x.timeline,Number((x.share*100).toFixed(2)),x.amount]);});
+    rowsData.push([],['','','','TOTAL SCHEDULED (₹)',currentSchedule.reduce(function(a,x){return a+x.amount;},0)]);
+    var esc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+    var table='<table><colgroup><col style="width:65px"><col style="width:310px"><col style="width:220px"><col style="width:100px"><col style="width:180px"></colgroup>';
+    rowsData.forEach(function(row,ri){
+      table+='<tr>';
+      row.forEach(function(cell,ci){
+        var isTitle=ri<2,isHead=ri===rowsData.findIndex(function(r){return r[0]==='S.NO.';});
+        var tag=(isTitle||isHead||String(cell).indexOf('EXECUTIVE SUMMARY')===0)?'th':'td';
+        var value=typeof cell==='number'&&ci===4?money.format(cell):esc(cell);
+        table+='<'+tag+'>'+value+'</'+tag+'>';
+      });
+      table+='</tr>';
+    });
+    table+='</table>';
+    var htmlDoc='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;color:#18324a;padding:24px}h1{color:#173d68}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #63788d;padding:9px;text-align:left}th{font-weight:bold;background:#e7eef5}tr:nth-child(1) th,tr:nth-child(2) th{font-size:17px;background:#173d68;color:white}tr:nth-child(7) th{background:#dce9f5;color:#173d68}tr:last-child td{font-weight:bold;background:#eef4f8}</style></head><body>'+table+'</body></html>';
+    var blob=new Blob([htmlDoc],{type:'application/vnd.ms-excel;charset=utf-8;'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Oxygen-Towers-Flat-'+currentItem.flat+'-Customer-Payment-Schedule.xls';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }
+  function downloadPicture(){
+    if(!currentItem||!currentSchedule.length)return;
+    var scale=2,width=1200,pad=56,rowH=58,summaryLines=summary();
+    var height=pad+55+48+46+62+summaryLines.length*42+65+(currentSchedule.length+1)*rowH+pad;
+    var canvas=document.createElement('canvas');canvas.width=width*scale;canvas.height=height*scale;
+    var ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);
+    ctx.fillStyle='#173d68';ctx.fillRect(0,0,width,150);
+    ctx.fillStyle='#ffffff';ctx.font='bold 34px Arial';ctx.fillText('OXYGEN TOWERS',pad,58);
+    ctx.font='bold 25px Arial';ctx.fillText('CUSTOMER PAYMENT SCHEDULE',pad,103);
+    ctx.font='20px Arial';ctx.fillText('Customer: '+customerName(),pad,137);
+    ctx.fillStyle='#18324a';ctx.font='bold 22px Arial';ctx.fillText('Flat '+currentItem.flat+'  |  Total consideration: '+money.format(currentItem.total),pad,190);
+    var y=230;ctx.fillStyle='#e7eef5';ctx.fillRect(pad,y,width-pad*2,46);ctx.fillStyle='#173d68';ctx.font='bold 21px Arial';ctx.fillText('EXECUTIVE SUMMARY',pad+14,y+30);y+=60;
+    ctx.fillStyle='#18324a';ctx.font='18px Arial';
+    summaryLines.forEach(function(line){ctx.fillText('• '+line,pad+10,y);y+=42;});
+    y+=10;
+    var cols=[pad,pad+80,pad+470,pad+760,pad+900,width-pad];
+    var heads=['S.NO.','PAYMENT MILESTONE','PAYMENT TIMELINE','SHARE','AMOUNT (₹)'];
+    ctx.fillStyle='#173d68';ctx.fillRect(pad,y,width-pad*2,rowH);
+    ctx.fillStyle='#fff';ctx.font='bold 17px Arial';
+    heads.forEach(function(t,i){ctx.fillText(t,cols[i]+10,y+36);});y+=rowH;
+    currentSchedule.forEach(function(x,i){
+      ctx.fillStyle=i%2?'#f3f6f9':'#ffffff';ctx.fillRect(pad,y,width-pad*2,rowH);
+      ctx.fillStyle='#63788d';ctx.strokeStyle='#63788d';ctx.lineWidth=1;ctx.strokeRect(pad,y,width-pad*2,rowH);
+      ctx.fillStyle='#18324a';ctx.font='16px Arial';
+      var vals=[String(i+1),x.name,x.timeline,(x.share*100).toFixed(2)+'%',money.format(x.amount)];
+      vals.forEach(function(v,j){ctx.fillText(v,cols[j]+10,y+35,cols[j+1]-cols[j]-16);});
+      y+=rowH;
+    });
+    ctx.fillStyle='#e7eef5';ctx.fillRect(pad,y,width-pad*2,rowH);
+    ctx.fillStyle='#173d68';ctx.font='bold 18px Arial';ctx.fillText('TOTAL SCHEDULED',cols[1]+10,y+36);
+    ctx.fillText(money.format(currentSchedule.reduce(function(a,x){return a+x.amount;},0)),cols[4]+10,y+36);
+    canvas.toBlob(function(blob){if(!blob){alert('Could not create the picture. Please try again.');return;}
+      var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Oxygen-Towers-Flat-'+currentItem.flat+'-Payment-Schedule.png';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    },'image/png');
+  }
+  document.getElementById('otScheduleDownload').addEventListener('click',downloadExcel);
+  document.getElementById('otScheduleImage').addEventListener('click',downloadPicture);
   select.addEventListener('change',render);
+  var toggle=document.getElementById('otScheduleToggle'),content=document.getElementById('otScheduleContent');
+  if(toggle&&content)toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));content.hidden=open;toggle.textContent=open?'＋ Show payment schedule':'− Hide payment schedule';});
   render();
 })();
 </script>
