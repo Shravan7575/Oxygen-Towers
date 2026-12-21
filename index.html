@@ -2690,7 +2690,7 @@ Block A
 Block B
 </button></div></div><div class="partner-action"><button class="amenities-toggle" id="amenitiesToggle" type="button">🏡 Clubhouse Amenities</button><button class="partners-toggle" id="partnersToggle" type="button">
 🤝 Partner Payments
-</button><button class="flat-payment-toggle active" id="flatPaymentToggle" type="button">
+</button><button class="flat-payment-toggle" id="flatPaymentToggle" type="button">
 💰 Payment Tracker
 </button></div><div class="find-box"><div class="search-row"><div class="field"><input id="search" placeholder="🔎  Search flat number..." type="text"></div><div class="field"><select id="status"><option value="ALL">
 All Status
@@ -2813,7 +2813,7 @@ Select Partner
 Select a partner...
 </option></select></div><div id="partnerStatus">
 Select a partner to view details.
-</div></div><div class="partner-details" id="partnerDetails"></div></section><section class="flat-payment-section" id="flatPaymentSection"><div class="flat-payment-header"><div><h2 class="flat-payment-title">Oxygen Towers Excel Workbook</h2><p class="flat-payment-subtitle">
+</div></div><div class="partner-details" id="partnerDetails"></div></section><section class="flat-payment-section" id="flatPaymentSection" hidden=""><div class="flat-payment-header"><div><h2 class="flat-payment-title">Oxygen Towers Excel Workbook</h2><p class="flat-payment-subtitle">
 View your uploaded Excel workbook and its data sheets below.
 </p></div><button class="partners-close" id="flatPaymentClose" type="button">Close</button></div><div class="ot-excel-viewer" id="oxygenExcelViewer">
 <div class="ot-excel-toolbar">
@@ -2854,7 +2854,8 @@ View your uploaded Excel workbook and its data sheets below.
 </div>
 
 </div>
-<section class="ot-schedule-card" id="otIndependentSchedule" aria-labelledby="otScheduleTitle">
+<button class="ot-schedule-toggle" id="otScheduleSectionToggle" type="button" aria-expanded="false" aria-controls="otIndependentSchedule">＋ Show payment schedule</button>
+<section class="ot-schedule-card" id="otIndependentSchedule" aria-labelledby="otScheduleTitle" hidden="">
   <div class="ot-schedule-heading">
     <div>
       <div class="ot-schedule-eyebrow">FLAT-WISE PAYMENT PLAN</div>
@@ -2866,7 +2867,6 @@ View your uploaded Excel workbook and its data sheets below.
       <select id="otScheduleFlat"><option value="715">Flat 715</option><option value="707">Flat 707</option><option value="515">Flat 515</option><option value="702">Flat 702</option><option value="501">Flat 501</option><option value="615">Flat 615</option><option value="607">Flat 607</option><option value="507">Flat 507</option><option value="711">Flat 711</option><option value="407">Flat 407</option><option value="307">Flat 307</option><option value="408">Flat 408</option><option value="411">Flat 411</option><option value="701">Flat 701</option><option value="511">Flat 511</option><option value="503">Flat 503</option><option value="601">Flat 601</option><option value="516">Flat 516</option><option value="G1">Flat G1</option><option value="104">Flat 104</option><option value="204">Flat 204</option><option value="207">Flat 207</option><option value="215">Flat 215</option><option value="302">Flat 302</option><option value="415">Flat 415</option><option value="502">Flat 502</option><option value="602">Flat 602</option><option value="612">Flat 612</option><option value="801">Flat 801</option><option value="802">Flat 802</option><option value="806">Flat 806</option><option value="807">Flat 807</option><option value="816">Flat 816</option><option value="902">Flat 902</option><option value="906">Flat 906</option><option value="907">Flat 907</option><option value="911">Flat 911</option><option value="915">Flat 915</option><option value="916">Flat 916</option><option value="719">Flat 719</option><option value="924">Flat 924</option><option value="925">Flat 925</option><option value="714">Flat 714</option><option value="901">Flat 901</option><option value="810">Flat 810</option><option value="919">Flat 919</option><option value="910">Flat 910</option><option value="811">Flat 811</option><option value="815">Flat 815</option></select>
       <label for="otScheduleCustomer">Customer name (for customer copy)</label>
       <input id="otScheduleCustomer" type="text" placeholder="Enter customer name" autocomplete="off">
-      <button class="ot-schedule-download" id="otScheduleDownload" type="button">Download formatted Excel</button>
       <button class="ot-schedule-image" id="otScheduleImage" type="button">Download shareable picture</button>
     </div>
   </div>
@@ -9906,13 +9906,30 @@ render();
  const existing=table.closest('.ot-sheet-panel')?.querySelector('.ot-total-cards');
  if(existing) existing.insertAdjacentElement('afterend',cards);
  let refSearch=null;
- if(referenceIndex>=0){
-   const th=headers[referenceIndex];
-   refSearch=document.createElement('input');
-   refSearch.type='search'; refSearch.className='ot-reference-search';
-   refSearch.placeholder='Search reference name…'; refSearch.setAttribute('aria-label','Search reference name');
-   th.appendChild(refSearch);
+ function ensureReferenceSearch(){
+   if(referenceIndex<0 || !table.tHead || !table.tHead.rows.length)return;
+   const liveHeader=table.tHead.rows[0].cells[referenceIndex];
+   if(!liveHeader)return;
+   // Keep one persistent search input, even if a workbook save rebuilds the header.
+   let keep=refSearch;
+   if(!keep || !keep.isConnected || !liveHeader.contains(keep)){
+     keep=liveHeader.querySelector('.ot-reference-search') || keep;
+   }
+   if(!keep){
+     keep=document.createElement('input');
+     keep.type='search'; keep.className='ot-reference-search';
+     keep.placeholder='Search reference name…';
+     keep.setAttribute('aria-label','Search reference name');
+   }
+   if(keep.parentElement!==liveHeader)liveHeader.appendChild(keep);
+   liveHeader.querySelectorAll('.ot-reference-search').forEach(node=>{if(node!==keep)node.remove();});
+   if(keep.dataset.otReferenceSearchBound!=='1'){
+     keep.addEventListener('input',apply);
+     keep.dataset.otReferenceSearchBound='1';
+   }
+   refSearch=keep;
  }
+ ensureReferenceSearch();
  const selects=headers.map(th=>th.querySelector('.ot-column-filter'));
  function apply(){
    const q=(refSearch?.value||'').trim().toLocaleLowerCase();
@@ -9935,11 +9952,14 @@ render();
    headers.forEach((th,i)=>th.classList.toggle('ot-filtered-column',!!selects[i]?.value || (i===referenceIndex && !!q)));
  }
  selects.forEach(sel=>sel?.addEventListener('change',apply));
- refSearch?.addEventListener('input',apply);
  document.querySelector('.ot-clear-filters')?.addEventListener('click',()=>{if(refSearch)refSearch.value='';apply();});
- // Existing workbook scripts rebuild filter options after edits; keep this enhancement in sync.
- const observer=new MutationObserver(()=>{if(refSearch && !refSearch.isConnected){const th=headers[referenceIndex];th.appendChild(refSearch);} apply();});
- observer.observe(body,{childList:true,subtree:true,characterData:true});
+ // Watch the whole table: row saves can update data, and some rebuilds replace the header.
+ // Reattach the same input to the live Reference header and remove any accidental copies.
+ const observer=new MutationObserver(()=>{
+   ensureReferenceSearch();
+   apply();
+ });
+ observer.observe(table,{childList:true,subtree:true,characterData:true});
  apply();
 })();
 </script>
@@ -10167,16 +10187,16 @@ body{overscroll-behavior-x:none}
   function downloadPicture(){
     if(!currentItem||!currentSchedule.length)return;
     var scale=2,width=1200,pad=56,rowH=58,summaryLines=summary();
-    var height=pad+55+48+46+62+summaryLines.length*42+65+(currentSchedule.length+1)*rowH+pad;
+    var height=pad+55+48+46+82+62+summaryLines.length*42+65+(currentSchedule.length+1)*rowH+pad;
     var canvas=document.createElement('canvas');canvas.width=width*scale;canvas.height=height*scale;
     var ctx=canvas.getContext('2d');ctx.scale(scale,scale);
     ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);
-    ctx.fillStyle='#173d68';ctx.fillRect(0,0,width,150);
+    ctx.fillStyle='#173d68';ctx.fillRect(0,0,width,170);
     ctx.fillStyle='#ffffff';ctx.font='bold 34px Arial';ctx.fillText('OXYGEN TOWERS',pad,58);
     ctx.font='bold 25px Arial';ctx.fillText('CUSTOMER PAYMENT SCHEDULE',pad,103);
-    ctx.font='20px Arial';ctx.fillText('Customer: '+customerName(),pad,137);
-    ctx.fillStyle='#18324a';ctx.font='bold 22px Arial';ctx.fillText('Flat '+currentItem.flat+'  |  Total consideration: '+money.format(currentItem.total),pad,190);
-    var y=230;ctx.fillStyle='#e7eef5';ctx.fillRect(pad,y,width-pad*2,46);ctx.fillStyle='#173d68';ctx.font='bold 21px Arial';ctx.fillText('EXECUTIVE SUMMARY',pad+14,y+30);y+=60;
+    ctx.font='bold 23px Arial';ctx.fillText('CUSTOMER NAME: '+customerName(),pad,148,width-pad*2);
+    ctx.fillStyle='#18324a';ctx.font='bold 22px Arial';ctx.fillText('Flat '+currentItem.flat+'  |  Total consideration: '+money.format(currentItem.total),pad,210);
+    var y=250;ctx.fillStyle='#e7eef5';ctx.fillRect(pad,y,width-pad*2,46);ctx.fillStyle='#173d68';ctx.font='bold 21px Arial';ctx.fillText('EXECUTIVE SUMMARY',pad+14,y+30);y+=60;
     ctx.fillStyle='#18324a';ctx.font='18px Arial';
     summaryLines.forEach(function(line){ctx.fillText('• '+line,pad+10,y);y+=42;});
     y+=10;
@@ -10200,9 +10220,15 @@ body{overscroll-behavior-x:none}
       var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Oxygen-Towers-Flat-'+currentItem.flat+'-Payment-Schedule.png';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
     },'image/png');
   }
-  document.getElementById('otScheduleDownload').addEventListener('click',downloadExcel);
   document.getElementById('otScheduleImage').addEventListener('click',downloadPicture);
   select.addEventListener('change',render);
+  var sectionToggle=document.getElementById('otScheduleSectionToggle'),scheduleSection=document.getElementById('otIndependentSchedule');
+  if(sectionToggle&&scheduleSection)sectionToggle.addEventListener('click',function(){
+    var open=sectionToggle.getAttribute('aria-expanded')==='true';
+    sectionToggle.setAttribute('aria-expanded',String(!open));
+    scheduleSection.hidden=open;
+    sectionToggle.textContent=open?'＋ Show payment schedule':'− Hide payment schedule';
+  });
   var toggle=document.getElementById('otScheduleToggle'),content=document.getElementById('otScheduleContent');
   if(toggle&&content)toggle.addEventListener('click',function(){var open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));content.hidden=open;toggle.textContent=open?'＋ Show payment schedule':'− Hide payment schedule';});
   render();
