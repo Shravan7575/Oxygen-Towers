@@ -1902,14 +1902,23 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(212,166,77,.65)!impo
     text-align: center !important;
     display: block !important;
     width: 100% !important;
-    margin: 5px auto !important;
+    margin: 0px auto !important;
 }
 
-/* Last line – smaller font */
+/* OXYGEN TOWERS TAGLINES */
 .hero-content .developer-line {
     color: #FFFFFF !important;
-    font-size: 20px !important;
+    font-size: clamp(13px, 1.4vw, 18px) !important;
+    line-height: 1.6 !important;
     text-align: center !important;
+    padding: 0 12px !important;
+}
+
+@media (max-width: 480px) {
+    .hero-content .developer-line {
+        font-size: 13px !important;
+    }
+}
 }/* WELCOME TO THE FUTURE OF LIVING */
 .hero-content .hero-subtitle {
     font-size: 30px !important;
@@ -2714,9 +2723,9 @@ img,video,canvas,svg,iframe{max-width:100%}
 <div class="developer-line">
     A SIGNATURE ADDRESS BY NORTHCITY DEVELOPERS
 </div><h1>
-A Higher Way to
+More Than a Home. A Higher Standard of Living.
 <span>
-Live. Breathe. Belong.
+Your Space. Your Lifestyle. Your Oxygen.
 </span></h1><p class="hero-description">
 Discover thoughtfully planned residences, inspiring spaces and a refreshing lifestyle at Oxygen Towers, Pudur, Medchal.
 </p><div class="hero-actions"><a class="primary-btn" href="#flats">
