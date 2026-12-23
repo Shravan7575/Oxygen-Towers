@@ -2620,6 +2620,47 @@ img,video,canvas,svg,iframe{max-width:100%}
 @media(max-width:600px){.ot-financial-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 13px}.ot-financial-total{padding:11px 10px}.ot-financial-total strong{font-size:14px}.ot-reference-search{font-size:12px}}
 </style>
 
+
+<style id="oxygen-aparna-inspired-hero">
+/* Premium, editorial first-screen hero inspired by leading real-estate websites */
+.hero{
+  min-height: min(850px, 94vh) !important;
+  min-height: clamp(680px, 92vh, 900px) !important;
+  background-position: center 43% !important;
+  background-size: cover !important;
+}
+.hero:before{width:900px;height:900px;right:-300px;top:-420px;border-color:rgba(255,255,255,.11)}
+.hero:after{width:650px;height:650px;right:-220px;top:-300px;border-color:rgba(255,255,255,.08)}
+.hero-inner{max-width:1540px !important;padding:25px clamp(22px,5vw,76px) 88px !important;min-height:inherit;display:flex;flex-direction:column}
+.nav.dashboard-header{min-height:82px !important;padding:10px 16px !important;border:1px solid rgba(255,255,255,.20);border-radius:18px;background:rgba(5,22,39,.30);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:0 12px 38px rgba(0,0,0,.12)}
+.dashboard-brand-logo{max-height:64px !important}
+.dashboard-nav{background:rgba(7,25,43,.28) !important;border-color:rgba(255,255,255,.18) !important;backdrop-filter:blur(12px)}
+.dashboard-nav-link{font-size:14px !important;min-height:48px !important}
+.hero-content{padding-top:clamp(115px,19vh,190px) !important;max-width:900px !important;margin-left:clamp(0px,3vw,46px);padding-bottom:30px}
+.hero .eyebrow{padding:10px 16px;border-color:rgba(255,255,255,.34);background:rgba(8,30,48,.42);color:#f6e4c2;letter-spacing:2.4px;font-size:11px;backdrop-filter:blur(10px)}
+.hero .eyebrow i{background:#d8b477;box-shadow:0 0 0 5px rgba(216,180,119,.17)}
+.hero h1{max-width:900px !important;margin-top:27px !important;font-family:'Manrope',sans-serif !important;font-size:clamp(54px,7.2vw,100px) !important;line-height:.99 !important;letter-spacing:-4px !important;font-weight:800 !important;text-shadow:0 5px 28px rgba(0,0,0,.18)}
+.hero h1 span{color:#e8c58c !important;margin-top:8px}
+.hero-description{max-width:610px !important;margin-top:27px !important;color:rgba(255,255,255,.88) !important;font-size:clamp(15px,1.35vw,19px) !important;line-height:1.8 !important;font-weight:400;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.hero-actions{margin-top:35px !important;gap:15px !important}
+.hero-actions .primary-btn{background:#d9b77d !important;color:#152b3d !important;border:1px solid #e8ca96 !important;border-radius:4px !important;padding:17px 27px !important;letter-spacing:.3px;box-shadow:0 12px 28px rgba(0,0,0,.18);transition:transform .25s,background .25s}
+.hero-actions .primary-btn:hover{background:#f0d6a8 !important;transform:translateY(-3px)}
+.hero-actions .secondary-btn{border:1px solid rgba(255,255,255,.55) !important;background:rgba(7,24,40,.24) !important;border-radius:4px !important;padding:17px 27px !important;backdrop-filter:blur(8px)}
+.hero-actions .secondary-btn:hover{background:rgba(255,255,255,.14) !important}
+@media(max-width:760px){
+ .hero{min-height:760px !important;min-height:92svh !important;background-position:56% center !important}
+ .hero-inner{padding:14px 15px 55px !important}
+ .nav.dashboard-header{border-radius:14px;padding:12px !important;gap:12px !important}
+ .hero-content{padding-top:clamp(105px,17vh,155px) !important;margin-left:0 !important}
+ .hero h1{font-size:clamp(46px,12vw,68px) !important;letter-spacing:-2.6px !important;line-height:1.02 !important}
+ .hero-description{font-size:14px !important;max-width:95% !important;line-height:1.7 !important}
+ .hero-actions{gap:10px !important}
+ .hero-actions .primary-btn,.hero-actions .secondary-btn{padding:14px 17px !important;font-size:12px !important}
+}
+@media(min-width:761px) and (max-width:1050px){.hero-content{padding-top:130px !important}.hero h1{font-size:clamp(58px,8vw,82px) !important}}
+@media(prefers-reduced-motion:reduce){.hero-actions .primary-btn,.hero-actions .secondary-btn{transition:none}}
+</style>
+
 </head><body>
 <header class="hero" id="overview"><div class="hero-inner"><nav aria-label="Main navigation" class="nav dashboard-header">
 <a aria-label="NorthCity Developers — Oxygen Towers home" class="dashboard-brand" href="#overview">
@@ -2635,14 +2676,13 @@ img,video,canvas,svg,iframe{max-width:100%}
 </div>
 </nav><div class="hero-content">
 <div class="eyebrow"><i></i>
-WELCOME TO OXYGEN TOWERS
+A SIGNATURE ADDRESS BY NORTHCITY DEVELOPERS
 </div><h1>
-Your Dream Home
+A Higher Way to
 <span>
-Awaits
+Live. Breathe. Belong.
 </span></h1><p class="hero-description">
-Modern living, premium amenities and a healthier<br class="desktop-break">
-tomorrow — all at Oxygen Towers.
+Discover thoughtfully planned residences, inspiring spaces and a refreshing lifestyle at Oxygen Towers, Pudur, Medchal.
 </p><div class="hero-actions"><a class="primary-btn" href="#flats">
 View Flats <span>→</span></a><a class="secondary-btn" href="https://wa.me/917386326575" target="_blank">
 Contact Us <span aria-hidden="true">✉</span>
@@ -10273,7 +10313,74 @@ body{overscroll-behavior-x:none}
       table+='</tr>';
     });
     table+='</table>';
-    var htmlDoc='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;color:#18324a;padding:24px}h1{color:#173d68}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #63788d;padding:9px;text-align:left}th{font-weight:bold;background:#e7eef5}tr:nth-child(1) th,tr:nth-child(2) th{font-size:17px;background:#173d68;color:white}tr:nth-child(7) th{background:#dce9f5;color:#173d68}tr:last-child td{font-weight:bold;background:#eef4f8}</style></head><body>'+table+'</body></html>';
+    var htmlDoc='<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;color:#18324a;padding:24px}h1{color:#173d68}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #63788d;padding:9px;text-align:left}th{font-weight:bold;background:#e7eef5}tr:nth-child(1) th,tr:nth-child(2) th{font-size:17px;background:#173d68;color:white}tr:nth-child(7) th{background:#dce9f5;color:#173d68}tr:last-child td{font-weight:bold;background:#eef4f8}
+/* Oxygen Towers — premium visual refresh (presentation only; app data and logic unchanged) */
+:root{
+  --ot-ink:#102b46;--ot-teal:#087f78;--ot-mint:#dff5ef;--ot-gold:#d5a64b;
+  --ot-surface:#ffffff;--ot-canvas:#f3f7fa;--ot-border:#e3ebf0;
+  --ot-shadow:0 18px 48px rgba(13,43,67,.085);
+}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(17,143,132,.055),transparent 34%),#f4f7fa;color:#183149}
+.hero{min-height:570px;background-position:center 42%;background-size:cover;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(5,24,43,.96) 0%,rgba(5,40,61,.78) 48%,rgba(6,73,78,.36) 100%)}
+.hero-inner{max-width:1500px;padding:22px clamp(18px,4vw,58px) 88px}
+.dashboard-header{min-height:76px;padding:10px 18px;border:1px solid rgba(255,255,255,.17);border-radius:18px;background:rgba(7,30,49,.38);backdrop-filter:blur(16px);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.dashboard-brand{filter:drop-shadow(0 4px 12px rgba(0,0,0,.18))}
+.dashboard-header a{transition:color .2s ease,opacity .2s ease}
+.dashboard-header a:hover{opacity:.78}
+.hero-content{max-width:760px;padding-top:68px}
+.hero .eyebrow{letter-spacing:2px;font-size:11px;font-weight:900;color:#bceee4}
+.hero h1{font-size:clamp(46px,6.5vw,82px);line-height:1.02;letter-spacing:-3.8px;text-wrap:balance;text-shadow:0 5px 25px rgba(0,0,0,.15)}
+.hero h1 span{color:#75dfc7}
+.hero-description{max-width:590px;font-size:16px;color:#d1e4ed;line-height:1.85}
+.primary-btn,.secondary-btn{border-radius:13px;padding:15px 21px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.primary-btn{background:linear-gradient(135deg,#fff,#e9faf5);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-2px)}
+.secondary-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);backdrop-filter:blur(8px)}
+.main{max-width:1500px;margin:-32px auto 0;position:relative;z-index:3;padding:0 clamp(14px,3vw,42px) 50px}
+.quick-stats{gap:14px;margin-bottom:22px}
+.stat{border:1px solid var(--ot-border);border-radius:17px;background:rgba(255,255,255,.97);box-shadow:var(--ot-shadow);padding:20px 21px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.stat:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(13,43,67,.12);border-color:#c8e4df}
+.stat-label{font-size:10px;letter-spacing:1.15px;color:#75899a;font-weight:900}
+.stat-number{font-family:"Manrope",sans-serif;font-size:clamp(28px,3vw,38px);letter-spacing:-1.4px;color:var(--ot-ink);margin-top:9px}
+.stat-note{color:#8092a1;font-size:11px}
+.sft-summary{gap:14px;margin:0 0 25px}
+.sft-block-card{border:1px solid var(--ot-border);border-radius:17px;background:linear-gradient(145deg,#fff,#f8fcfb);box-shadow:0 12px 30px rgba(13,43,67,.055);padding:19px 21px}
+.sft-block-title{color:var(--ot-teal);letter-spacing:1.4px;font-size:11px;font-weight:900}
+.sft-total-line strong{font-family:"Manrope",sans-serif;color:var(--ot-ink);font-size:22px}
+.find-section,.explorer,.amenities-section,.collection-details-panel,.partners-section,.flat-payment-section,.ot-schedule-card{border:1px solid var(--ot-border)!important;border-radius:22px!important;background:rgba(255,255,255,.97)!important;box-shadow:var(--ot-shadow)!important}
+.find-section{padding:clamp(18px,2.5vw,30px)!important;margin-top:20px}
+.section-kicker{color:var(--ot-teal)!important;letter-spacing:1.5px!important;font-weight:900!important}
+.section-title,.explorer-title{color:var(--ot-ink)!important;letter-spacing:-.8px!important}
+.section-description,.explorer-sub{color:#718496!important}
+.partner-action{gap:10px}
+.partner-action button{border-radius:12px!important;padding:12px 17px!important;box-shadow:0 7px 18px rgba(10,45,65,.09);transition:transform .18s ease,filter .18s ease}
+.partner-action button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.find-box{border:1px solid #e7eef2!important;border-radius:16px!important;background:#f8fbfc!important;padding:15px!important}
+.field input,.field select,.find-box input,.find-box select{border-radius:11px!important;border:1px solid #dce7ed!important;background:#fff!important;min-height:45px!important;box-shadow:0 2px 8px rgba(20,50,70,.025)}
+.field input:focus,.field select:focus,.find-box input:focus,.find-box select:focus{outline:3px solid rgba(8,127,120,.12)!important;border-color:#45aaa0!important}
+.explorer{margin-top:22px!important;padding:clamp(16px,2.5vw,28px)!important}
+.inventory-legend{border:1px solid #e8eef1!important;border-radius:13px!important;background:#f8fbfc!important}
+.floor{border:1px solid #e1eaf0!important;border-radius:16px!important;overflow:hidden!important;margin-top:12px!important;box-shadow:0 5px 16px rgba(15,43,63,.035)!important}
+.floor-head{background:linear-gradient(100deg,#f7fafb,#fff)!important;padding:15px 18px!important;transition:background .2s ease}
+.floor-head:hover{background:linear-gradient(100deg,#edf8f5,#fff)!important}
+.floor-number{background:linear-gradient(145deg,#0b8178,#125b70)!important;color:#fff!important;border-radius:12px!important;box-shadow:0 5px 12px rgba(8,127,120,.16)}
+.floor-name{color:var(--ot-ink)!important;font-weight:900!important}
+.floor-body{background:#fbfcfd!important}
+.flat{border-radius:13px!important;box-shadow:0 3px 12px rgba(17,42,61,.035)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.flat:hover{transform:translateY(-3px)!important;box-shadow:0 12px 24px rgba(17,42,61,.09)!important}
+.price-box{border-radius:9px!important}
+.enquire{border-radius:9px!important;transition:background .18s ease,transform .18s ease!important}
+.enquire:hover{transform:translateY(-1px)!important;background:#d9f1e7!important}
+.amenities-section,.partners-section,.flat-payment-section,.ot-schedule-card{padding:clamp(16px,2.5vw,28px)!important}
+button{transition:filter .18s ease,transform .18s ease}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px solid rgba(12,145,132,.35)!important;outline-offset:3px!important}
+@media(max-width:760px){
+ .hero{min-height:520px}.hero-inner{padding:14px 14px 75px}.dashboard-header{padding:8px 10px;min-height:60px;border-radius:14px}.hero-content{padding-top:58px}.hero h1{letter-spacing:-2.2px}.hero-description{font-size:14px}.main{margin-top:-25px;padding-left:12px;padding-right:12px}.quick-stats{gap:9px}.stat{padding:14px 13px;border-radius:14px}.stat-number{font-size:27px}.sft-block-card{padding:15px}.find-section{border-radius:17px!important}.explorer{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style></head><body>'+table+'</body></html>';
     var blob=new Blob([htmlDoc],{type:'application/vnd.ms-excel;charset=utf-8;'});
     var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Oxygen-Towers-Flat-'+currentItem.flat+'-Customer-Payment-Schedule.xls';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   }
