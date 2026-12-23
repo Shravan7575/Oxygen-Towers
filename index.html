@@ -8559,9 +8559,9 @@ mobile: "9642424209",
 percentage: 20,
 totalCapital: 20000000,
 bank: 6550000,
-cash: 2550000,
-totalReceived: 9100000,
-due: 10900000,
+cash: 4148000,
+totalReceived: 10698000,
+due: 9302000,
 bankPayments: [
 { date: "21.08.2026", name: "", amount: 2000000 },
 { date: "22.08.2026", name: "", amount: 450000 },
@@ -8572,7 +8572,8 @@ bankPayments: [
 { date: "27.09.2026", name: "", amount: 400000 }
 ],
 cashPayments: [
-{ date: "07.09.2026", name: "", amount: 2550000 }
+{ date: "07.09.2026", name: "", amount: 2550000 },
+{ date: "22.12.2026", name: "Cash received", amount: 1598000 }
 ]
 },
 {
@@ -8582,16 +8583,18 @@ mobile: "8759595989",
 percentage: 5,
 totalCapital: 5000000,
 bank: 2500000,
-cash: 0,
-totalReceived: 2500000,
-due: 2500000,
+cash: 500000,
+totalReceived: 3000000,
+due: 2000000,
 bankPayments: [
 { date: "18.08.2026", name: "", amount: 500000 },
 { date: "22.08.2026", name: "", amount: 1000000 },
 { date: "23.08.2026", name: "", amount: 500000 },
 { date: "23.08.2026", name: "", amount: 500000 }
 ],
-cashPayments: []
+cashPayments: [
+{ date: "22.12.2026", name: "Cash received", amount: 500000 }
+]
 }
 ];
 const FLAT_PAYMENT_DATA = {
@@ -8951,6 +8954,30 @@ n => `Remaining — Floor ${n} of 9`
 payments: []
 };
 }
+function getWorkbookFlatPaymentAmounts(flatKey){
+  const table = document.getElementById("otBookingsTable");
+  if(!table || !table.tBodies || !table.tBodies[0]) return null;
+  const [blockCode, flatNumber] = String(flatKey || "").split("|");
+  const normalizeBlock = value => String(value || "").toUpperCase().replace(/[^A-Z]/g,"").replace(/^BLOCK/,"");
+  const parseAmount = value => {
+    const amount = Number(String(value || "").replace(/[^0-9.-]/g,""));
+    return Number.isFinite(amount) ? amount : 0;
+  };
+  const wantedBlock = normalizeBlock(blockCode);
+  const wantedFlat = String(flatNumber || "").trim();
+  for(const row of Array.from(table.tBodies[0].rows)){
+    const cells = row.cells;
+    if(!cells || cells.length < 22) continue;
+    if(normalizeBlock(cells[2]?.textContent) !== wantedBlock) continue;
+    if(String(cells[3]?.textContent || "").trim() !== wantedFlat) continue;
+    return {
+      totalPayment: parseAmount(cells[18]?.textContent),
+      paid: parseAmount(cells[19]?.textContent),
+      balance: parseAmount(cells[21]?.textContent)
+    };
+  }
+  return null;
+}
 function renderFlatPaymentData(){
 const key = flatPaymentSelect.value;
 flatPaymentDetails.innerHTML = "";
@@ -8981,34 +9008,21 @@ const paymentEntries = [
   ...userPayments.map((payment, index) => ({ payment, editable: true, index }))
 ];
 const scheduledTotal = schedule.reduce((sum,row)=>sum+(Number(row.amount)||0),0);
-const paidTotal = payments.reduce((sum,row)=>sum+(Number(row.amount)||0),0);
+const workbookAmounts = getWorkbookFlatPaymentAmounts(key);
+const paidTotal = workbookAmounts ? workbookAmounts.paid : payments.reduce((sum,row)=>sum+(Number(row.amount)||0),0);
+const effectiveFlatPrice = workbookAmounts && workbookAmounts.totalPayment > 0 ? workbookAmounts.totalPayment : price;
 const balance = Math.max(0,scheduledTotal-paidTotal);
-const remainingBalance = Math.max(0,price-paidTotal);
-const paidPercent = price > 0 ? Math.min(100,(paidTotal/price)*100) : 0;
-flatPaymentStatus.textContent = `Showing payment details for Block ${block}, Flat ${flatNumber}.`;
+const remainingBalance = Math.max(0,effectiveFlatPrice-paidTotal);
+const paidPercent = effectiveFlatPrice > 0 ? Math.min(100,(paidTotal/effectiveFlatPrice)*100) : 0;
+flatPaymentStatus.textContent = `Showing payment details for Block ${block}, Flat ${flatNumber}. Total paid and balance are taken from the Excel Workbook Paid and Total Payment columns.`;
 flatPaymentDetails.innerHTML = `
 <div class="flat-payment-summary">
 ${flatPaymentInfoCard("BLOCK / FLAT",`Block ${block} · ${flatNumber}`)}
-${flatPaymentInfoCard("TOTAL FLAT PRICE",flatPaymentMoney(price),true)}
-${flatPaymentInfoCard("SCHEDULED TOTAL",schedule.length?flatPaymentMoney(scheduledTotal):"Not entered",true)}
-${flatPaymentInfoCard("TOTAL PAID",flatPaymentMoney(paidTotal),true)}
+${flatPaymentInfoCard("TOTAL PAID (EXCEL WORKBOOK)",flatPaymentMoney(paidTotal),true)}
 ${flatPaymentInfoCard("REMAINING BALANCE",flatPaymentMoney(remainingBalance),true)}
 ${flatPaymentInfoCard("PAID PERCENTAGE",`${paidPercent.toFixed(2)}%`) }
 </div>
-${record.terms ? flatPaymentTable("FLAT PRICE & PAYMENT TERMS",["Description","Value"],[
-{label:"Flat Size (Sft)",value:Number(record.terms.flatSize).toLocaleString("en-IN")},
-{label:"Price per Sft",value:flatPaymentMoney(record.terms.pricePerSft)},
-{label:"Amenities & Car Parking",value:flatPaymentMoney(record.terms.amenitiesParking)},
-{label:"Total Flat Price",value:flatPaymentMoney(record.terms.totalPrice)},
-{label:"First 6 Months",value:`${Number(record.terms.firstSixMonthsPercent).toFixed(2)}%`},
-{label:"Remaining",value:`${Number(record.terms.remainingPercent).toFixed(2)}%`},
-{label:"Number of Floors",value:String(record.terms.numberOfFloors)},
-{label:"Remaining per Floor",value:`${Number(record.terms.remainingPerFloorPercent).toFixed(2)}%`}
-],"",row=>`<tr><td>${flatPaymentEscape(row.label)}</td><td>${flatPaymentEscape(row.value)}</td></tr>`) : ""}
 <div class="flat-payment-grid">
-${flatPaymentTable("INSTALLMENT SCHEDULE",["Installment","Amount","Status"],schedule,
-"No installment schedule has been entered for this flat.",
-row=>`<tr><td>${flatPaymentEscape(row.installment||"—")}</td><td>${flatPaymentMoney(row.amount)}</td><td>${flatPaymentEscape(row.status||"—")}</td></tr>`)}
 <div class="flat-payment-receipt-help" style="margin:12px 0 8px;padding:12px 14px;border:1px solid #13845b;border-radius:8px;background:#f0faf5;color:#075b3b;font-weight:700">To download a receipt for one specific payment, click <strong>Download Receipt</strong> in that payment's row. The receipt opens separately; choose <strong>Print / Save as PDF</strong> to save it.</div>
 ${flatPaymentTable("ACTUAL PAYMENT HISTORY",["Date","Receipt / Ref","Method","Amount","Download Receipt"],paymentEntries,
 "No actual payments have been recorded for this flat.",
