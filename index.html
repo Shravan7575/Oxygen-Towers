@@ -10020,7 +10020,7 @@ render();
      const numericCols=new Set([3,5,8,9,10,11,12,13,14,15,16,17,18,19,20,21]);
      book.Workbook=book.Workbook||{};
      book.Workbook.CalcPr={...(book.Workbook.CalcPr||{}),fullCalcOnLoad:true,forceFullCalc:true};
-     const current=rows().filter(row=>!row.hidden);
+     const current=rows().filter(row=>!row.hidden && row.cells.length);
      // Export only the rows currently visible after every dropdown and reference search filter.
      current.forEach((row,i)=>{
        const excelRow=5+i;
@@ -10044,17 +10044,17 @@ render();
      // totals row directly underneath the exported bookings instead.
      for(let c=0;c<headers.length;c++)delete sheet[XLSX.utils.encode_cell({r:2,c})];
      const lastDataRow=4+current.length; // zero-based row index of last booking
-     const totalExcelRow=6+current.length; // Excel row immediately after bookings
+     const totalExcelRow=5+current.length; // Excel row immediately after bookings
      const totalRow={v:'TOTAL',t:'s',s:{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'17365D'}}}};
      sheet['A'+totalExcelRow]=totalRow;
      sheet['C'+totalExcelRow]={t:'s',v:current.length+' bookings',s:{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'17365D'}}}};
-     const sumCols=[8,10,11,12,13,14,15,16,17,18,19,21];
+     const sumCols=[8,10,11,12,13,14,15,16,17,18,19,20,21];
      sumCols.forEach(c=>{const col=XLSX.utils.encode_col(c);sheet[col+totalExcelRow]={t:'n',f:current.length?`SUM(${col}5:${col}${5+current.length})`:'0'};});
      const sftCol='I', saleCol='K';
      sheet['J'+totalExcelRow]={t:'n',f:current.length?`IFERROR(${saleCol}${totalExcelRow}/${sftCol}${totalExcelRow},0)`:'0'};
      // Remove unused template rows and every old template comment (including the
      // green sample-row and average-rate pop-up notes).
-     for(let r=5+current.length;r<=304;r++)for(let c=0;c<headers.length;c++)delete sheet[XLSX.utils.encode_cell({r:r-1,c})];
+     for(let r=6+current.length;r<=304;r++)for(let c=0;c<headers.length;c++)delete sheet[XLSX.utils.encode_cell({r:r-1,c})];
      Object.keys(book.Sheets).forEach(name=>{
        const ws=book.Sheets[name];
        Object.keys(ws).forEach(addr=>{if(addr[0]==='!')return; if(ws[addr]&&ws[addr].c)delete ws[addr].c;});
