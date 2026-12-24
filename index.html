@@ -2743,6 +2743,77 @@ img,video,canvas,svg,iframe{max-width:100%}
 @media(prefers-reduced-motion:reduce){.hero-actions .primary-btn,.hero-actions .secondary-btn{transition:none}}
 </style>
 
+<style id="oxygen-cinematic-opening">
+#oxygenCinematicIntro{
+  position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:
+    radial-gradient(ellipse at 50% 48%,rgba(21,37,55,.88) 0%,rgba(4,10,20,.98) 54%,#02050b 100%);
+  color:#fff;opacity:1;visibility:visible;transition:opacity 1.05s ease,visibility 1.05s ease;
+}
+#oxygenCinematicIntro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#oxygenCinematicIntro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:1;z-index:0}
+#oxygenCinematicIntro:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 78% 50%,rgba(181,92,47,.10),transparent 35%),linear-gradient(110deg,rgba(2,7,15,.10),transparent 60%);
+}
+#oxygenCinematicIntro:before{
+  content:"";position:absolute;width:min(78vw,900px);height:2px;left:50%;top:50%;
+  transform:translate(-50%,-50%) scaleX(0);transform-origin:center;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),#e9b85b,#fff2c9,#d99a35,transparent);
+  box-shadow:0 0 22px 5px rgba(224,171,76,.38);animation:oxygenLightSweep 3.2s 1.2s ease-out forwards;
+}
+#oxygenCinematicIntro .oxygen-intro-content{
+  position:relative;z-index:2;width:min(92%,1000px);padding:28px;text-align:center;
+  transform:translateY(14px);animation:oxygenIntroRise 2.4s .7s ease forwards;opacity:0;
+}
+#oxygenCinematicIntro .oxygen-intro-kicker{
+  margin:0 0 22px;color:#e9c47c;font:700 10px/1.5 "Manrope",sans-serif;
+  letter-spacing:.42em;text-transform:uppercase;opacity:0;animation:oxygenKickerIn 2s 1.4s ease forwards;
+}
+#oxygenCinematicIntro .oxygen-intro-title{
+  margin:0;color:#fff;font:900 clamp(38px,8vw,94px)/.98 "Manrope",sans-serif;
+  letter-spacing:.12em;text-indent:.12em;text-shadow:0 0 25px rgba(239,191,103,.18),0 8px 36px rgba(0,0,0,.7);
+  opacity:0;transform:scale(.94);animation:oxygenTitleReveal 3.2s 2s cubic-bezier(.16,.75,.2,1) forwards;
+}
+#oxygenCinematicIntro .oxygen-intro-title span{
+  display:block;margin-top:13px;color:#e7b45b;font-size:.34em;letter-spacing:.42em;text-indent:.42em;font-weight:600;
+}
+#oxygenCinematicIntro .oxygen-intro-subtitle{
+  margin:27px 0 0;color:rgba(255,255,255,.78);font:500 11px/1.6 "DM Sans",sans-serif;
+  letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:oxygenSubtitleIn 2s 3.8s ease forwards;
+}
+#oxygenCinematicIntro .oxygen-intro-rule{
+  width:0;height:1px;margin:25px auto 0;background:linear-gradient(90deg,transparent,#dba94e,transparent);
+  animation:oxygenRuleIn 2.4s 3.5s ease forwards;
+}
+#oxygenCinematicIntro .oxygen-intro-skip{
+  position:absolute;z-index:3;right:clamp(18px,4vw,48px);bottom:clamp(18px,4vw,38px);
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;
+  background:rgba(255,255,255,.06);color:#fff;font:600 10px "DM Sans",sans-serif;
+  letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);
+}
+#oxygenCinematicIntro .oxygen-intro-skip:hover{background:rgba(224,177,91,.2);border-color:#e5bd73}
+@keyframes oxygenIntroRise{to{opacity:1;transform:translateY(0)}}
+@keyframes oxygenKickerIn{to{opacity:.95;letter-spacing:.48em}}
+@keyframes oxygenTitleReveal{0%{opacity:0;transform:scale(.94);letter-spacing:.2em;filter:blur(9px)}100%{opacity:1;transform:scale(1);letter-spacing:.12em;filter:blur(0)}}
+@keyframes oxygenSubtitleIn{to{opacity:1}}
+@keyframes oxygenLightSweep{0%{transform:translate(-50%,-50%) scaleX(0);opacity:0}45%{opacity:1}100%{transform:translate(-50%,-50%) scaleX(1);opacity:.72}}
+@keyframes oxygenRuleIn{to{width:min(280px,65vw)}}
+@media(max-width:600px){
+ #oxygenCinematicIntro .oxygen-intro-content{width:100%;padding:18px 14px 88px}
+ #oxygenCinematicIntro .oxygen-intro-kicker{font-size:8px;letter-spacing:.2em;margin-bottom:17px}
+ #oxygenCinematicIntro .oxygen-intro-title{font-size:clamp(29px,9.2vw,48px);letter-spacing:.045em;text-indent:.045em;line-height:1.08;overflow-wrap:anywhere}
+ #oxygenCinematicIntro .oxygen-intro-title span{font-size:.31em;letter-spacing:.2em;text-indent:.2em;margin-top:12px}
+ #oxygenCinematicIntro .oxygen-intro-subtitle{font-size:8px;letter-spacing:.13em;margin-top:20px}
+ #oxygenCinematicIntro .oxygen-intro-rule{margin-top:19px}
+ #oxygenCinematicIntro .oxygen-intro-skip{position:absolute;right:auto;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;padding:12px 20px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #oxygenCinematicIntro,#oxygenCinematicIntro *{animation:none!important;transition:none!important}
+ #oxygenCinematicIntro .oxygen-intro-content,#oxygenCinematicIntro .oxygen-intro-kicker,#oxygenCinematicIntro .oxygen-intro-title,#oxygenCinematicIntro .oxygen-intro-subtitle{opacity:1!important;transform:none!important;filter:none!important}
+ #oxygenCinematicIntro:before{transform:translate(-50%,-50%) scaleX(1);opacity:.72}
+}
+</style>
 </head><body>
 <header class="hero" id="overview"><div class="hero-inner"><nav aria-label="Main navigation" class="nav dashboard-header">
 <a aria-label="NorthCity Developers — Oxygen Towers home" class="dashboard-brand" href="#overview">
@@ -2769,8 +2840,6 @@ img,video,canvas,svg,iframe{max-width:100%}
     WELCOME TO THE FUTURE OF LIVING.
 </div><p class="hero-tagline">
     Above the City. Closer to Nature.
-</p><p class="hero-description">
-Discover thoughtfully planned residences, inspiring spaces and a refreshing lifestyle at Oxygen Towers, Pudur, Medchal.
 </p><div class="hero-actions"><a class="primary-btn" href="#flats">
 View Flats <span>→</span></a><a class="secondary-btn" href="https://wa.me/917386326575" target="_blank">
 Contact Us <span aria-hidden="true">✉</span>
@@ -9949,8 +10018,10 @@ render();
      const book=XLSX.read(XLSX_BASE64,{type:'base64',cellStyles:true});
      const sheet=book.Sheets['Bookings'];if(!sheet)throw new Error('Bookings sheet not found');
      const numericCols=new Set([3,5,8,9,10,11,12,13,14,15,16,17,18,19,20,21]);
-     const current=rows();
-     // Write visible table data into the preformatted booking rows, preserving formula cells and workbook styling.
+     book.Workbook=book.Workbook||{};
+     book.Workbook.CalcPr={...(book.Workbook.CalcPr||{}),fullCalcOnLoad:true,forceFullCalc:true};
+     const current=rows().filter(row=>!row.hidden);
+     // Export only the rows currently visible after every dropdown and reference search filter.
      current.forEach((row,i)=>{
        const excelRow=5+i;
        Array.from(row.cells).forEach((td,c)=>{
@@ -9969,20 +10040,32 @@ render();
          sheet[addr]=next;
        });
      });
-     // Clear old non-formula input values after the final visible booking.
-     for(let r=5+current.length;r<=304;r++){
-       for(let c=0;c<headers.length;c++){
-         const addr=XLSX.utils.encode_cell({r:r-1,c}),old=sheet[addr];
-         if(old&&old.f)continue;
-         if(old)delete sheet[addr];
-       }
-     }
+     // Remove the template's top-of-sheet totals/sample annotations. Put a clear
+     // totals row directly underneath the exported bookings instead.
+     for(let c=0;c<headers.length;c++)delete sheet[XLSX.utils.encode_cell({r:2,c})];
+     const lastDataRow=4+current.length; // zero-based row index of last booking
+     const totalExcelRow=6+current.length; // Excel row immediately after bookings
+     const totalRow={v:'TOTAL',t:'s',s:{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'17365D'}}}};
+     sheet['A'+totalExcelRow]=totalRow;
+     sheet['C'+totalExcelRow]={t:'s',v:current.length+' bookings',s:{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{patternType:'solid',fgColor:{rgb:'17365D'}}}};
+     const sumCols=[8,10,11,12,13,14,15,16,17,18,19,21];
+     sumCols.forEach(c=>{const col=XLSX.utils.encode_col(c);sheet[col+totalExcelRow]={t:'n',f:current.length?`SUM(${col}5:${col}${5+current.length})`:'0'};});
+     const sftCol='I', saleCol='K';
+     sheet['J'+totalExcelRow]={t:'n',f:current.length?`IFERROR(${saleCol}${totalExcelRow}/${sftCol}${totalExcelRow},0)`:'0'};
+     // Remove unused template rows and every old template comment (including the
+     // green sample-row and average-rate pop-up notes).
+     for(let r=5+current.length;r<=304;r++)for(let c=0;c<headers.length;c++)delete sheet[XLSX.utils.encode_cell({r:r-1,c})];
+     Object.keys(book.Sheets).forEach(name=>{
+       const ws=book.Sheets[name];
+       Object.keys(ws).forEach(addr=>{if(addr[0]==='!')return; if(ws[addr]&&ws[addr].c)delete ws[addr].c;});
+       delete ws['!comments'];
+     });
      const range=XLSX.utils.decode_range(sheet['!ref']||'A1:W304');
-     range.e.r=Math.max(range.e.r,303);range.e.c=Math.max(range.e.c,22);sheet['!ref']=XLSX.utils.encode_range(range);
+     range.e.r=totalExcelRow-1;range.e.c=22;sheet['!ref']=XLSX.utils.encode_range(range);
      // Apply consistent colours to the downloaded workbook as well as the website view.
      const fillStyle=(rgb,fontRgb='000000')=>({fill:{patternType:'solid',fgColor:{rgb}},font:{color:{rgb:fontRgb},bold:true}});
      const columnStyles={1:fillStyle('D9F1FF','075985'),8:fillStyle('E8F5E9','25633A'),9:fillStyle('FFF2CC','805600'),22:fillStyle('FDE2E2','A61B1B')};
-     for(let r=4;r<=4+current.length;r++)for(const [col,style] of Object.entries(columnStyles)){const addr=XLSX.utils.encode_cell({r:r-1,c:Number(col)});if(sheet[addr])sheet[addr].s={...(sheet[addr].s||{}),...style};}
+     for(let r=4;r<=5+current.length;r++)for(const [col,style] of Object.entries(columnStyles)){const addr=XLSX.utils.encode_cell({r:r-1,c:Number(col)});if(sheet[addr])sheet[addr].s={...(sheet[addr].s||{}),...style};}
      Object.values(book.Sheets).forEach(ws=>{Object.keys(ws).forEach(addr=>{if(addr[0]==='!')return;const cell=ws[addr];if(typeof cell.v==='string'&&/\bcheque\b/i.test(cell.v))cell.s={...(cell.s||{}),...fillStyle('FFD6D6','B00020')};});});
      book.Workbook=book.Workbook||{};book.Workbook.CalcPr={calcMode:'auto',fullCalcOnLoad:true,forceFullCalc:true};
      
@@ -10164,6 +10247,16 @@ render();
      const target=cards.querySelector('[data-column="'+index+'"] strong');
      if(target) target.textContent=money(sum);
    });
+// Keep the headline booking/payment cards in sync with the exact same filtered rows.
+   const sumColumn=index=>visible.reduce((total,row)=>total+numeric(row.cells[index]?.innerText),0);
+   const headlineTotals=[
+     ['otVisibleCount',visible.length.toLocaleString('en-IN')],
+     ['otTotalPayment',money(sumColumn(18))],
+     ['otPaidTotal',money(sumColumn(19))],
+     ['otQuarterTotal',money(sumColumn(20))],
+     ['otBalanceTotal',money(sumColumn(21))]
+   ];
+   headlineTotals.forEach(([id,value])=>{const node=document.getElementById(id);if(node)node.textContent=value;});
    const count=document.getElementById('otVisibleCount');
    if(count) count.textContent=visible.length.toLocaleString('en-IN');
    const filterCount=document.querySelector('.ot-filter-count');
@@ -10523,4 +10616,127 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:3px s
 })();
 </script>
 
+<div id="oxygenCinematicIntro" role="dialog" aria-label="Oxygen Towers cinematic introduction" aria-modal="true">
+  <canvas id="oxygenIntroParticles" aria-hidden="true"></canvas>
+  <div class="oxygen-intro-content">
+    <p class="oxygen-intro-kicker">NORTHCITY DEVELOPERS PRESENTS</p>
+    <h1 class="oxygen-intro-title">OXYGEN TOWERS<span>PUDUR · MEDCHAL</span></h1>
+    <div class="oxygen-intro-rule"></div>
+    <p class="oxygen-intro-subtitle">Above the City. Closer to Nature.</p>
+  </div>
+  <button class="oxygen-intro-skip" id="oxygenIntroSkip" type="button">Enter Website&nbsp; →</button>
+</div>
+<script id="oxygen-cinematic-opening-script">
+(function(){
+  const intro=document.getElementById('oxygenCinematicIntro');
+  const canvas=document.getElementById('oxygenIntroParticles');
+  if(!intro||!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let width=0,height=0,particles=[],frame=0,raf=0,closed=false;
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){
+    const ratio=Math.min(window.devicePixelRatio||1,1.5);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    const count=Math.max(65,Math.min(175,Math.round(width*height/6200)));
+    particles=Array.from({length:count},()=>({
+      x:Math.random()*width,y:Math.random()*height,
+      r:.45+Math.random()*1.65,a:.2+Math.random()*.7,
+      vx:(Math.random()-.5)*1.15,vy:.35+Math.random()*.95,
+      phase:Math.random()*Math.PI*2
+    }));
+  }
+  function drawPlanet(){
+    const mobile=width<=600;
+    const x=width*(mobile?.83:.82), y=height*(mobile?.19:.22);
+    const r=Math.min(width,height)*(mobile?.075:.125);
+    ctx.save();
+    // A slowly turning, Mars-inspired planet with a glowing atmosphere.
+    ctx.translate(x,y);
+    ctx.save();ctx.rotate(-.22);
+    ctx.beginPath();ctx.ellipse(0,0,r*1.58,r*.43,0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(224,177,116,.23)';ctx.lineWidth=1.4;ctx.stroke();
+    ctx.beginPath();ctx.ellipse(0,0,r*1.58,r*.43,0,Math.PI*.08,Math.PI*.92);
+    ctx.strokeStyle='rgba(255,211,151,.62)';ctx.lineWidth=2;ctx.shadowBlur=15;ctx.shadowColor='#d78c55';ctx.stroke();ctx.restore();
+    const glow=ctx.createRadialGradient(-r*.42,-r*.5,r*.12,0,0,r*1.23);
+    glow.addColorStop(0,'rgba(255,207,151,.18)');glow.addColorStop(.62,'rgba(185,94,57,.10)');glow.addColorStop(1,'rgba(185,94,57,0)');
+    ctx.beginPath();ctx.arc(0,0,r*1.22,0,Math.PI*2);ctx.fillStyle=glow;ctx.fill();
+    const sphere=ctx.createRadialGradient(-r*.38,-r*.43,r*.06,r*.1,r*.12,r*1.12);
+    sphere.addColorStop(0,'#d9a17a');sphere.addColorStop(.34,'#a95e43');sphere.addColorStop(.72,'#653b36');sphere.addColorStop(1,'#171b27');
+    ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fillStyle=sphere;ctx.shadowColor='rgba(221,139,91,.38)';ctx.shadowBlur=34;ctx.fill();ctx.shadowBlur=0;
+    ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.clip();
+    const drift=(frame*.0008)% (Math.PI*2);
+    for(let k=0;k<9;k++){
+      const yy=-r*.82+k*r*.205;
+      ctx.beginPath();ctx.ellipse(Math.sin(drift+k)*r*.16,yy,r*(.45+((k%3)*.12)),r*.045,Math.sin(drift+k)*.16,0,Math.PI*2);
+      ctx.strokeStyle=k%2?'rgba(244,190,139,.12)':'rgba(52,28,30,.22)';ctx.lineWidth=r*.055;ctx.stroke();
+    }
+    for(let k=0;k<7;k++){
+      const angle=k*2.4+drift*.32, rr=r*(.28+(k%3)*.19);
+      const cx=Math.cos(angle)*rr,cy=Math.sin(angle)*rr;
+      ctx.beginPath();ctx.arc(cx,cy,r*(.025+(k%2)*.014),0,Math.PI*2);
+      ctx.fillStyle='rgba(39,25,29,.22)';ctx.fill();
+      ctx.beginPath();ctx.arc(cx-r*.008,cy-r*.008,r*.018,0,Math.PI*2);ctx.strokeStyle='rgba(255,205,159,.13)';ctx.lineWidth=1;ctx.stroke();
+    }
+    ctx.restore();
+    ctx.beginPath();ctx.arc(0,0,r*.985,-Math.PI*.78,Math.PI*.78);
+    ctx.strokeStyle='rgba(255,214,170,.44)';ctx.lineWidth=2;ctx.shadowBlur=18;ctx.shadowColor='#e6a16c';ctx.stroke();ctx.shadowBlur=0;
+    // Small moon circling the planet.
+    const orbit=frame*.006;const mx=Math.cos(orbit)*r*1.72,my=Math.sin(orbit)*r*.48;
+    const moon=ctx.createRadialGradient(mx-r*.035,my-r*.035,1,mx,my,r*.105);
+    moon.addColorStop(0,'#fff0cf');moon.addColorStop(1,'#8d8175');
+    ctx.beginPath();ctx.arc(mx,my,r*.085,0,Math.PI*2);ctx.fillStyle=moon;ctx.shadowBlur=13;ctx.shadowColor='#f4d7a7';ctx.fill();ctx.shadowBlur=0;
+    ctx.restore();
+  }
+  function mobileTrail(viewWidth){return viewWidth<=600?7:10;}
+  function draw(){
+    if(closed)return;
+    frame++;
+    ctx.clearRect(0,0,width,height);
+    drawPlanet();
+    // Frequent falling shooting stars with bright, long diagonal trails.
+    if(frame%42===0 || (frame%42===17 && Math.random()>.45)){
+      particles.push({x:Math.random()*width*.95,y:-12,r:1.8,a:.95,vx:3.2+Math.random()*3.8,vy:5+Math.random()*4,phase:0,shoot:1,life:0,maxLife:48+Math.random()*22});
+    }
+    particles.forEach((p,i)=>{
+      if(p.shoot){
+        const tail=mobileTrail(width);
+        p.x+=p.vx;p.y+=p.vy;p.life++;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*tail,p.y-p.vy*tail);
+        ctx.strokeStyle='rgba(255,226,180,'+Math.max(0,.95-p.life/p.maxLife)+')';ctx.lineWidth=1.5;ctx.shadowBlur=9;ctx.shadowColor='#ffe2b4';ctx.stroke();ctx.shadowBlur=0;
+        if(p.life>p.maxLife||p.x>width+100||p.y>height+100){particles.splice(i,1);return;}
+        return;
+      }
+
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-5)p.x=width+5;if(p.x>width+5)p.x=-5;
+      if(p.y<-5)p.y=height+5;if(p.y>height+5)p.y=-5;
+      const pulse=reduced?1:(.62+.38*Math.sin(frame*.012+p.phase));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);
+      ctx.fillStyle='rgba(238,198,125,'+(p.a*pulse)+')';ctx.fill();
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+        if(d<92){
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle='rgba(217,177,105,'+((1-d/92)*.12)+')';ctx.lineWidth=.6;ctx.stroke();
+        }
+      }
+    });
+    raf=requestAnimationFrame(draw);
+  }
+  function dismiss(){
+    if(closed)return;closed=true;
+    if(raf)cancelAnimationFrame(raf);
+    intro.classList.add('is-leaving');
+    document.body.style.overflow='';
+    window.setTimeout(()=>intro.remove(),1150);
+  }
+  resize();draw();
+  window.addEventListener('resize',resize,{passive:true});
+  document.body.style.overflow='hidden';
+  document.getElementById('oxygenIntroSkip')?.addEventListener('click',dismiss);
+  // Keep the cinematic opening visible until the visitor chooses to enter the website.
+})();
+</script>
 </body></html>
